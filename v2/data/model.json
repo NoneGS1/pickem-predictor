@@ -1,0 +1,5682 @@
+{
+ "model": "0.5 * player Elo + 0.5 * team Elo",
+ "calibration": 1.18,
+ "params": {
+  "player": {
+   "k": 20,
+   "kNew": 120,
+   "provisional": 50,
+   "init": 1350,
+   "decayPerDay": 0
+  },
+  "team": {
+   "k": 16,
+   "kNew": 120,
+   "provisional": 25,
+   "init": 1250,
+   "decayPerDay": 0
+  }
+ },
+ "vrsSnapshot": "2026-11-02",
+ "trainedThrough": "2026-11-01",
+ "backtest": {
+  "vrs-points": {
+   "c": 0.42,
+   "tuneTop": {
+    "ll": 0.6413859998728237,
+    "brier": 0.22610604582191712,
+    "acc": 0.6154684095860566,
+    "n": 918
+   },
+   "testTop": {
+    "ll": 0.6590954696265711,
+    "brier": 0.23335817309518375,
+    "acc": 0.6039325842696629,
+    "n": 890
+   },
+   "testAll": {
+    "ll": 0.6789481651742723,
+    "brier": 0.24264142004668066,
+    "acc": 0.5571960908387823,
+    "n": 14223
+   }
+  },
+  "team-elo": {
+   "c": 1.09,
+   "tuneTop": {
+    "ll": 0.6378354371906265,
+    "brier": 0.22457283938120653,
+    "acc": 0.6132897603485838,
+    "n": 918
+   },
+   "testTop": {
+    "ll": 0.6399457560680518,
+    "brier": 0.2245552402955744,
+    "acc": 0.6247191011235955,
+    "n": 890
+   },
+   "testAll": {
+    "ll": 0.6410714008139622,
+    "brier": 0.22428388168921698,
+    "acc": 0.635660549813682,
+    "n": 14223
+   }
+  },
+  "player-elo": {
+   "c": 0.99,
+   "tuneTop": {
+    "ll": 0.6330552083468572,
+    "brier": 0.22175182873606358,
+    "acc": 0.6427015250544662,
+    "n": 918
+   },
+   "testTop": {
+    "ll": 0.6454462306355316,
+    "brier": 0.22732727596783434,
+    "acc": 0.6258426966292134,
+    "n": 890
+   },
+   "testAll": {
+    "ll": 0.6137471999623172,
+    "brier": 0.212551156835309,
+    "acc": 0.6622372214019546,
+    "n": 14223
+   }
+  },
+  "ensemble": {
+   "c": 1.18,
+   "tuneTop": {
+    "ll": 0.6284820476760303,
+    "brier": 0.22014565601753772,
+    "acc": 0.630718954248366,
+    "n": 918
+   },
+   "testTop": {
+    "ll": 0.6406778084236874,
+    "brier": 0.22497877180118758,
+    "acc": 0.6337078651685393,
+    "n": 890
+   },
+   "testAll": {
+    "ll": 0.6186507271188724,
+    "brier": 0.21464873048550695,
+    "acc": 0.6558742881248681,
+    "n": 14223
+   }
+  }
+ },
+ "teams": [
+  {
+   "team": "MOUZ",
+   "rank": 1,
+   "points": 1960.3,
+   "roster": [
+    "PR",
+    "Spinx",
+    "torzsi",
+    "xelex",
+    "xertioN"
+   ],
+   "playerElo": 1964.8,
+   "teamElo": 1809.6,
+   "rating": 1887.2
+  },
+  {
+   "team": "Vitality",
+   "rank": 2,
+   "points": 1921.9,
+   "roster": [
+    "flameZ",
+    "jL",
+    "mezii",
+    "ropz",
+    "ZywOo"
+   ],
+   "playerElo": 2036.3,
+   "teamElo": 1864.1,
+   "rating": 1950.2
+  },
+  {
+   "team": "FURIA",
+   "rank": 3,
+   "points": 1911.9,
+   "roster": [
+    "FalleN",
+    "KSCERATO",
+    "molodoy",
+    "YEKINDAR",
+    "yuurih"
+   ],
+   "playerElo": 1980.6,
+   "teamElo": 1776,
+   "rating": 1878.3
+  },
+  {
+   "team": "Aurora",
+   "rank": 4,
+   "points": 1860.1,
+   "roster": [
+    "Jimpphat",
+    "kyxsan",
+    "Wicadia",
+    "woxic",
+    "XANTARES"
+   ],
+   "playerElo": 1945.9,
+   "teamElo": 1728.5,
+   "rating": 1837.2
+  },
+  {
+   "team": "Spirit",
+   "rank": 5,
+   "points": 1842.5,
+   "roster": [
+    "donk",
+    "magixx",
+    "sh1ro",
+    "tN1R",
+    "zont1x"
+   ],
+   "playerElo": 2021.1,
+   "teamElo": 1832.4,
+   "rating": 1926.8
+  },
+  {
+   "team": "BETBOOM",
+   "rank": 6,
+   "points": 1785.9,
+   "roster": [
+    "Boombl4",
+    "d1Ledez",
+    "Magnojez",
+    "S1ren",
+    "zorte"
+   ],
+   "playerElo": 1912.1,
+   "teamElo": 1711.7,
+   "rating": 1811.9
+  },
+  {
+   "team": "Falcons",
+   "rank": 7,
+   "points": 1764.2,
+   "roster": [
+    "karrigan",
+    "kyousuke",
+    "m0NESY",
+    "NiKo",
+    "TeSeS"
+   ],
+   "playerElo": 1981.7,
+   "teamElo": 1780.1,
+   "rating": 1880.9
+  },
+  {
+   "team": "FUT",
+   "rank": 8,
+   "points": 1721,
+   "roster": [
+    "cmtry",
+    "dem0n",
+    "dziugss",
+    "Krabeni",
+    "xfl0ud"
+   ],
+   "playerElo": 1875.5,
+   "teamElo": 1678.4,
+   "rating": 1776.9
+  },
+  {
+   "team": "Legacy",
+   "rank": 9,
+   "points": 1661.5,
+   "roster": [
+    "arT",
+    "dumau",
+    "latto",
+    "n1ssim",
+    "try"
+   ],
+   "playerElo": 1829.4,
+   "teamElo": 1653.1,
+   "rating": 1741.3
+  },
+  {
+   "team": "Nemiga",
+   "rank": 10,
+   "points": 1650.5,
+   "roster": [
+    "KaiR0N-",
+    "khaN",
+    "robo",
+    "syph0",
+    "Xant3r"
+   ],
+   "playerElo": 1879,
+   "teamElo": 1650.6,
+   "rating": 1764.8
+  },
+  {
+   "team": "G2",
+   "rank": 11,
+   "points": 1615.5,
+   "roster": [
+    "HeavyGod",
+    "huNter-",
+    "MATYS",
+    "NertZ",
+    "r1nkle"
+   ],
+   "playerElo": 1843.2,
+   "teamElo": 1665,
+   "rating": 1754.1
+  },
+  {
+   "team": "1win",
+   "rank": 12,
+   "points": 1597.6,
+   "roster": [
+    "ArtFr0st",
+    "Ax1Le",
+    "BELCHONOKK",
+    "fame",
+    "nafany"
+   ],
+   "playerElo": 1842.4,
+   "teamElo": 1621.6,
+   "rating": 1732
+  },
+  {
+   "team": "Natus Vincere",
+   "rank": 13,
+   "points": 1588.8,
+   "roster": [
+    "Aleksib",
+    "b1t",
+    "iM",
+    "makazze",
+    "w0nderful"
+   ],
+   "playerElo": 1889.6,
+   "teamElo": 1704.3,
+   "rating": 1797
+  },
+  {
+   "team": "Astralis",
+   "rank": 14,
+   "points": 1572.2,
+   "roster": [
+    "jabbi",
+    "phzy",
+    "ryu",
+    "siuhy",
+    "Staehr"
+   ],
+   "playerElo": 1791.1,
+   "teamElo": 1627.4,
+   "rating": 1709.3
+  },
+  {
+   "team": "Ninjas in Pyjamas",
+   "rank": 15,
+   "points": 1564.3,
+   "roster": [
+    "adamb",
+    "Krimbo",
+    "sjuush",
+    "stavn",
+    "xKacpersky"
+   ],
+   "playerElo": 1813,
+   "teamElo": 1602.8,
+   "rating": 1707.9
+  },
+  {
+   "team": "PARIVISION",
+   "rank": 16,
+   "points": 1559.8,
+   "roster": [
+    "FL1T",
+    "HObbit",
+    "Jame",
+    "xiELO",
+    "zweih"
+   ],
+   "playerElo": 1773.9,
+   "teamElo": 1622.4,
+   "rating": 1698.1
+  },
+  {
+   "team": "The MongolZ",
+   "rank": 17,
+   "points": 1554.3,
+   "roster": [
+    "910",
+    "bLitz",
+    "cobrazera",
+    "nin9",
+    "Techno"
+   ],
+   "playerElo": 1836.7,
+   "teamElo": 1667.2,
+   "rating": 1752
+  },
+  {
+   "team": "HEROIC",
+   "rank": 18,
+   "points": 1548.4,
+   "roster": [
+    "Brollan",
+    "Chr1zN",
+    "MartinezSa",
+    "nilo",
+    "susp"
+   ],
+   "playerElo": 1810.5,
+   "teamElo": 1613.8,
+   "rating": 1712.2
+  },
+  {
+   "team": "MIBR",
+   "rank": 19,
+   "points": 1546.5,
+   "roster": [
+    "insani",
+    "LNZ",
+    "nqz",
+    "tomaszin",
+    "venomzera"
+   ],
+   "playerElo": 1821.7,
+   "teamElo": 1612.6,
+   "rating": 1717.2
+  },
+  {
+   "team": "FaZe",
+   "rank": 20,
+   "points": 1539.4,
+   "roster": [
+    "frozen",
+    "JBOEN",
+    "jcobbb",
+    "Neityu",
+    "Twistzz"
+   ],
+   "playerElo": 1775.9,
+   "teamElo": 1613.1,
+   "rating": 1694.5
+  },
+  {
+   "team": "Liquid",
+   "rank": 21,
+   "points": 1528.2,
+   "roster": [
+    "EliGE",
+    "Jorko",
+    "JT",
+    "malbsMd",
+    "NAF"
+   ],
+   "playerElo": 1793.4,
+   "teamElo": 1561.1,
+   "rating": 1677.3
+  },
+  {
+   "team": "Eternal Fire",
+   "rank": 22,
+   "points": 1513.5,
+   "roster": [
+    "jottAAA",
+    "Kvem",
+    "MisteM",
+    "regali",
+    "soulfly"
+   ],
+   "playerElo": 1783.2,
+   "teamElo": 1558.4,
+   "rating": 1670.8
+  },
+  {
+   "team": "100 Thieves",
+   "rank": 23,
+   "points": 1510.7,
+   "roster": [
+    "device",
+    "Gizmy",
+    "poiii",
+    "rain",
+    "sirah"
+   ],
+   "playerElo": 1791.6,
+   "teamElo": 1603,
+   "rating": 1697.3
+  },
+  {
+   "team": "9z",
+   "rank": 24,
+   "points": 1490.2,
+   "roster": [
+    "dgt",
+    "HUASOPEEK",
+    "luchov",
+    "max",
+    "meyern"
+   ],
+   "playerElo": 1806.3,
+   "teamElo": 1618.2,
+   "rating": 1712.3
+  },
+  {
+   "team": "M80",
+   "rank": 25,
+   "points": 1488.7,
+   "roster": [
+    "JBa",
+    "Lake",
+    "s1n",
+    "slaxz-",
+    "Swisher"
+   ],
+   "playerElo": 1754.1,
+   "teamElo": 1588.3,
+   "rating": 1671.2
+  },
+  {
+   "team": "HOTU",
+   "rank": 26,
+   "points": 1488.4,
+   "roster": [
+    "dwushka",
+    "frontales",
+    "kade0",
+    "mizu",
+    "n0rb3r7"
+   ],
+   "playerElo": 1779.9,
+   "teamElo": 1574.2,
+   "rating": 1677.1
+  },
+  {
+   "team": "fnatic",
+   "rank": 27,
+   "points": 1487.9,
+   "roster": [
+    "cairne",
+    "fEAR",
+    "jackasmo",
+    "jambo",
+    "mazay"
+   ],
+   "playerElo": 1773,
+   "teamElo": 1552,
+   "rating": 1662.5
+  },
+  {
+   "team": "B8",
+   "rank": 28,
+   "points": 1471.6,
+   "roster": [
+    "alex666",
+    "esenthial",
+    "kensizor",
+    "npl",
+    "s1zzi"
+   ],
+   "playerElo": 1797.6,
+   "teamElo": 1600,
+   "rating": 1698.8
+  },
+  {
+   "team": "DENDELE",
+   "rank": 29,
+   "points": 1466,
+   "roster": [
+    "doc",
+    "gafolo",
+    "koala",
+    "maxxkor",
+    "rdnzao"
+   ],
+   "playerElo": 1750.8,
+   "teamElo": 1570.8,
+   "rating": 1660.8
+  },
+  {
+   "team": "Inner Circle",
+   "rank": 30,
+   "points": 1422.9,
+   "roster": [
+    "cptkurtka023",
+    "Dawy",
+    "headtr1ck",
+    "onic",
+    "zeRRoFIX"
+   ],
+   "playerElo": 1723.4,
+   "teamElo": 1529.1,
+   "rating": 1626.3
+  },
+  {
+   "team": "Virtus.pro",
+   "rank": 31,
+   "points": 1421,
+   "roster": [
+    "AquaRS",
+    "b1st",
+    "mir",
+    "Patsi",
+    "tO0RO"
+   ],
+   "playerElo": 1823.4,
+   "teamElo": 1576.7,
+   "rating": 1700
+  },
+  {
+   "team": "BIG",
+   "rank": 32,
+   "points": 1408.2,
+   "roster": [
+    "blameF",
+    "faveN",
+    "gr1ks",
+    "JDC",
+    "tabseN"
+   ],
+   "playerElo": 1749.5,
+   "teamElo": 1561.9,
+   "rating": 1655.7
+  },
+  {
+   "team": "SINNERS",
+   "rank": 33,
+   "points": 1407.8,
+   "roster": [
+    "beastik",
+    "kisserek",
+    "MoDo",
+    "SHOCK",
+    "stressarN"
+   ],
+   "playerElo": 1717.4,
+   "teamElo": 1517.7,
+   "rating": 1617.6
+  },
+  {
+   "team": "K27",
+   "rank": 34,
+   "points": 1407,
+   "roster": [
+    "clax",
+    "kashl1d",
+    "qw1nk1",
+    "X5G7V",
+    "xeedo"
+   ],
+   "playerElo": 1775.1,
+   "teamElo": 1555.1,
+   "rating": 1665.1
+  },
+  {
+   "team": "Imperial",
+   "rank": 35,
+   "points": 1405.9,
+   "roster": [
+    "chelo",
+    "decenty",
+    "noway",
+    "saadzin",
+    "VINI"
+   ],
+   "playerElo": 1775.5,
+   "teamElo": 1598,
+   "rating": 1686.7
+  },
+  {
+   "team": "JiJieHao",
+   "rank": 36,
+   "points": 1400.1,
+   "roster": [
+    "0SAMAS",
+    "Bibu",
+    "CacaNito",
+    "m1N1",
+    "sinnopsyy"
+   ],
+   "playerElo": 1666.9,
+   "teamElo": 1477.3,
+   "rating": 1572.1
+  },
+  {
+   "team": "GamerLegion",
+   "rank": 37,
+   "points": 1392,
+   "roster": [
+    "FL4MUS",
+    "hypex",
+    "REZ",
+    "shalfey",
+    "Tauson"
+   ],
+   "playerElo": 1639.6,
+   "teamElo": 1535.1,
+   "rating": 1587.3
+  },
+  {
+   "team": "Wildcard",
+   "rank": 38,
+   "points": 1390.9,
+   "roster": [
+    "Cxzi",
+    "fr3nd",
+    "HexT",
+    "nEMANHA",
+    "reck"
+   ],
+   "playerElo": 1781,
+   "teamElo": 1540.1,
+   "rating": 1660.5
+  },
+  {
+   "team": "Nemesis",
+   "rank": 39,
+   "points": 1371.4,
+   "roster": [
+    "mag1k3Y",
+    "r3salt",
+    "Sdaim",
+    "SELLTER",
+    "tex1y"
+   ],
+   "playerElo": 1774.3,
+   "teamElo": 1556.7,
+   "rating": 1665.5
+  },
+  {
+   "team": "Luminosity",
+   "rank": 40,
+   "points": 1371.3,
+   "roster": [
+    "afro",
+    "AZUWU",
+    "lux",
+    "Rainwaker",
+    "yxngstxr"
+   ],
+   "playerElo": 1714.2,
+   "teamElo": 1537.6,
+   "rating": 1625.9
+  },
+  {
+   "team": "magic",
+   "rank": 41,
+   "points": 1365.2,
+   "roster": [
+    "AW",
+    "lattykk",
+    "MaSvAl",
+    "sFade8",
+    "tenzy"
+   ],
+   "playerElo": 1781.8,
+   "teamElo": 1564.7,
+   "rating": 1673.3
+  },
+  {
+   "team": "BBL",
+   "rank": 42,
+   "points": 1365.2,
+   "roster": [
+    "IceBerg",
+    "leakz",
+    "MistR",
+    "NickyB",
+    "salazar"
+   ],
+   "playerElo": 1707.1,
+   "teamElo": 1497.1,
+   "rating": 1602.1
+  },
+  {
+   "team": "Envy",
+   "rank": 43,
+   "points": 1359.5,
+   "roster": [
+    "Graviti",
+    "Kursy",
+    "Lucky",
+    "Maka",
+    "misutaaa"
+   ],
+   "playerElo": 1699.9,
+   "teamElo": 1530.5,
+   "rating": 1615.2
+  },
+  {
+   "team": "Sangal",
+   "rank": 44,
+   "points": 1359,
+   "roster": [
+    "adamS",
+    "bnox",
+    "Joey",
+    "puuha",
+    "R4DYX"
+   ],
+   "playerElo": 1627.6,
+   "teamElo": 1492.5,
+   "rating": 1560
+  },
+  {
+   "team": "BC.Game",
+   "rank": 45,
+   "points": 1336.9,
+   "roster": [
+    "asap",
+    "Magisk",
+    "mzinho",
+    "s1mple",
+    "Senzu"
+   ],
+   "playerElo": 1678.1,
+   "teamElo": 1393.5,
+   "rating": 1535.8
+  },
+  {
+   "team": "PRIVATE",
+   "rank": 46,
+   "points": 1335.3,
+   "roster": [
+    "1eeR",
+    "H4SAN4TOR",
+    "sh1nejezzz",
+    "sowalio",
+    "z1k4"
+   ],
+   "playerElo": 1702.6,
+   "teamElo": 1455.8,
+   "rating": 1579.2
+  },
+  {
+   "team": "NRG",
+   "rank": 47,
+   "points": 1322.2,
+   "roster": [
+    "Grim",
+    "hallzerk",
+    "Jeorge",
+    "nitr0",
+    "Sonic"
+   ],
+   "playerElo": 1799.3,
+   "teamElo": 1555.1,
+   "rating": 1677.2
+  },
+  {
+   "team": "FlyQuest",
+   "rank": 48,
+   "points": 1317.9,
+   "roster": [
+    "aliStair",
+    "INS",
+    "jks",
+    "nettik",
+    "Vexite"
+   ],
+   "playerElo": 1785.6,
+   "teamElo": 1605.6,
+   "rating": 1695.6
+  },
+  {
+   "team": "BESTIA",
+   "rank": 49,
+   "points": 1312.3,
+   "roster": [
+    "buda",
+    "cass1n",
+    "drop",
+    "kauez",
+    "timo"
+   ],
+   "playerElo": 1699.1,
+   "teamElo": 1527.7,
+   "rating": 1613.4
+  },
+  {
+   "team": "Betclic",
+   "rank": 50,
+   "points": 1306.2,
+   "roster": [
+    "Demho",
+    "ex1st",
+    "Prism",
+    "Qlocuu",
+    "ultimate"
+   ],
+   "playerElo": 1651.4,
+   "teamElo": 1431,
+   "rating": 1541.2
+  },
+  {
+   "team": "FOKUS",
+   "rank": 51,
+   "points": 1303.6,
+   "roster": [
+    "Banjo",
+    "jocab",
+    "Matheos",
+    "podi",
+    "ztr"
+   ],
+   "playerElo": 1662.4,
+   "teamElo": 1521,
+   "rating": 1591.7
+  },
+  {
+   "team": "Alliance",
+   "rank": 52,
+   "points": 1300.4,
+   "roster": [
+    "avid",
+    "bobeksde",
+    "eraa",
+    "twist",
+    "upE"
+   ],
+   "playerElo": 1735.4,
+   "teamElo": 1519,
+   "rating": 1627.2
+  },
+  {
+   "team": "paiN",
+   "rank": 53,
+   "points": 1295.5,
+   "roster": [
+    "biguzera",
+    "Rkzinho",
+    "saffee",
+    "snow",
+    "Tatu"
+   ],
+   "playerElo": 1528.1,
+   "teamElo": 1509.6,
+   "rating": 1518.9
+  },
+  {
+   "team": "Iberian Soul",
+   "rank": 54,
+   "points": 1290.4,
+   "roster": [
+    "Ag1l",
+    "alex",
+    "dav1g",
+    "mopoz",
+    "sausol"
+   ],
+   "playerElo": 1656.3,
+   "teamElo": 1497.5,
+   "rating": 1576.9
+  },
+  {
+   "team": "Chinggis Warriors",
+   "rank": 55,
+   "points": 1272.3,
+   "roster": [
+    "cool4st",
+    "fury5k",
+    "ROUX",
+    "sk0R",
+    "tikuak"
+   ],
+   "playerElo": 1668.4,
+   "teamElo": 1417.4,
+   "rating": 1542.9
+  },
+  {
+   "team": "Lynn Vision",
+   "rank": 56,
+   "points": 1266.7,
+   "roster": [
+    "C4LLM3SU3",
+    "EmiliaQAQ",
+    "Starry",
+    "Westmelon",
+    "z4KR"
+   ],
+   "playerElo": 1792,
+   "teamElo": 1581.4,
+   "rating": 1686.7
+  },
+  {
+   "team": "Metizport",
+   "rank": 57,
+   "points": 1266.3,
+   "roster": [
+    "F1KU",
+    "forsyy",
+    "MaiL09",
+    "Plopski",
+    "stanislaw"
+   ],
+   "playerElo": 1592.2,
+   "teamElo": 1437.9,
+   "rating": 1515.1
+  },
+  {
+   "team": "Nuclear TigeRES",
+   "rank": 58,
+   "points": 1265.8,
+   "roster": [
+    "ayuki",
+    "Djon8",
+    "flouzer",
+    "senka",
+    "tronic"
+   ],
+   "playerElo": 1701.9,
+   "teamElo": 1542,
+   "rating": 1622
+  },
+  {
+   "team": "TYLOO",
+   "rank": 59,
+   "points": 1264.4,
+   "roster": [
+    "JamYoung",
+    "Mercury",
+    "Moseyuh",
+    "Zero",
+    "zhokiNg"
+   ],
+   "playerElo": 1700.1,
+   "teamElo": 1535.8,
+   "rating": 1617.9
+  },
+  {
+   "team": "Fluxo",
+   "rank": 60,
+   "points": 1248.6,
+   "roster": [
+    "dav1deuS",
+    "exit",
+    "kye",
+    "Ltz",
+    "zevy"
+   ],
+   "playerElo": 1683.3,
+   "teamElo": 1507.9,
+   "rating": 1595.6
+  },
+  {
+   "team": "Phantom",
+   "rank": 61,
+   "points": 1224.2,
+   "roster": [
+    "KEi",
+    "Kunai",
+    "Kylar",
+    "nicoodoz",
+    "TMB"
+   ],
+   "playerElo": 1619.9,
+   "teamElo": 1420.3,
+   "rating": 1520.1
+  },
+  {
+   "team": "SAW",
+   "rank": 62,
+   "points": 1222.6,
+   "roster": [
+    "ewjerkz",
+    "krazy",
+    "MUTiRiS",
+    "NOPEEj",
+    "story"
+   ],
+   "playerElo": 1615.2,
+   "teamElo": 1373.3,
+   "rating": 1494.2
+  },
+  {
+   "team": "EYEBALLERS",
+   "rank": 63,
+   "points": 1221.4,
+   "roster": [
+    "dex",
+    "JW",
+    "KRIMZ",
+    "maxster",
+    "Ro1f"
+   ],
+   "playerElo": 1684.7,
+   "teamElo": 1488,
+   "rating": 1586.3
+  },
+  {
+   "team": "UNiTY",
+   "rank": 64,
+   "points": 1220.3,
+   "roster": [
+    "2high",
+    "Dytor",
+    "KWERTZZ",
+    "M1key",
+    "Sn0w"
+   ],
+   "playerElo": 1620.6,
+   "teamElo": 1435,
+   "rating": 1527.8
+  },
+  {
+   "team": "Nexus",
+   "rank": 65,
+   "points": 1187.1,
+   "roster": [
+    "fNk",
+    "HOLY",
+    "Nexius",
+    "s0und",
+    "shield"
+   ],
+   "playerElo": 1552.2,
+   "teamElo": 1367.1,
+   "rating": 1459.7
+  },
+  {
+   "team": "PURE",
+   "rank": 66,
+   "points": 1182.2,
+   "roster": [
+    "aNdu",
+    "keen",
+    "Polbandana",
+    "POLO",
+    "tein"
+   ],
+   "playerElo": 1541.5,
+   "teamElo": 1457.4,
+   "rating": 1499.4
+  },
+  {
+   "team": "BRUTE",
+   "rank": 67,
+   "points": 1174.5,
+   "roster": [
+    "aidKiT",
+    "nbqq",
+    "oontoma",
+    "tAk",
+    "ZEDKO"
+   ],
+   "playerElo": 1589.5,
+   "teamElo": 1375,
+   "rating": 1482.2
+  },
+  {
+   "team": "5star",
+   "rank": 68,
+   "points": 1168.6,
+   "roster": [
+    "ariucle",
+    "clouden",
+    "hoolig4n",
+    "NEUZ",
+    "rate"
+   ],
+   "playerElo": 1553.3,
+   "teamElo": 1366.9,
+   "rating": 1460.1
+  },
+  {
+   "team": "SportsBetExpert",
+   "rank": 69,
+   "points": 1164,
+   "roster": [
+    "consti",
+    "Infinite",
+    "motm",
+    "Peeping",
+    "shane"
+   ],
+   "playerElo": 1615.4,
+   "teamElo": 1432.8,
+   "rating": 1524.1
+  },
+  {
+   "team": "WBT",
+   "rank": 70,
+   "points": 1163.4,
+   "roster": [
+    "DemQQ",
+    "Psycho",
+    "s4ltovsk1yy",
+    "Smash",
+    "tyr1k"
+   ],
+   "playerElo": 1555.4,
+   "teamElo": 1396.6,
+   "rating": 1476
+  },
+  {
+   "team": "NEXVOID",
+   "rank": 71,
+   "points": 1158.4,
+   "roster": [
+    "AccuracyTG",
+    "erkaSt",
+    "MiQ",
+    "xerolte",
+    "Zesta"
+   ],
+   "playerElo": 1650.9,
+   "teamElo": 1419.2,
+   "rating": 1535.1
+  },
+  {
+   "team": "INFINITE",
+   "rank": 72,
+   "points": 1157.8,
+   "roster": [
+    "Blytz",
+    "kyuubii",
+    "ScrunK",
+    "sl3nd",
+    "volt"
+   ],
+   "playerElo": 1606.7,
+   "teamElo": 1306.3,
+   "rating": 1456.5
+  },
+  {
+   "team": "Acend",
+   "rank": 73,
+   "points": 1142.2,
+   "roster": [
+    "AwaykeN",
+    "REDSTAR",
+    "SHiPZ",
+    "Skrimo",
+    "SPELLAN"
+   ],
+   "playerElo": 1648.6,
+   "teamElo": 1417,
+   "rating": 1532.8
+  },
+  {
+   "team": "QUAZAR",
+   "rank": 74,
+   "points": 1141.8,
+   "roster": [
+    "gehji",
+    "kaiori",
+    "Ne1XXX",
+    "newt",
+    "Porya"
+   ],
+   "playerElo": 1664.8,
+   "teamElo": 1346.4,
+   "rating": 1505.6
+  },
+  {
+   "team": "BARCA",
+   "rank": 75,
+   "points": 1141.1,
+   "roster": [
+    "Alisson",
+    "divine",
+    "happ",
+    "pancc",
+    "zmb"
+   ],
+   "playerElo": 1569.7,
+   "teamElo": 1480.9,
+   "rating": 1525.3
+  },
+  {
+   "team": "Color",
+   "rank": 76,
+   "points": 1134,
+   "roster": [
+    "cronuss",
+    "lattykk",
+    "oz1k",
+    "Patsi",
+    "reyoz"
+   ],
+   "playerElo": 1704.5,
+   "teamElo": 1493.9,
+   "rating": 1599.2
+  },
+  {
+   "team": "ex-Zero Tenacity",
+   "rank": 77,
+   "points": 1129.4,
+   "roster": [
+    "brutmonster",
+    "Cjoffo",
+    "Dragon",
+    "Kind0",
+    "VLDN"
+   ],
+   "playerElo": 1637,
+   "teamElo": 1441.4,
+   "rating": 1539.2
+  },
+  {
+   "team": "Black Phoenix",
+   "rank": 78,
+   "points": 1127,
+   "roster": [
+    "4X1s",
+    "karnez",
+    "MRcreed",
+    "Salazar",
+    "topo"
+   ],
+   "playerElo": 1648.1,
+   "teamElo": 1451.9,
+   "rating": 1550
+  },
+  {
+   "team": "Voca",
+   "rank": 79,
+   "points": 1126.6,
+   "roster": [
+    "dare",
+    "junior",
+    "MarKE",
+    "nosraC",
+    "snav"
+   ],
+   "playerElo": 1665.3,
+   "teamElo": 1520.1,
+   "rating": 1592.7
+  },
+  {
+   "team": "NAVI Junior",
+   "rank": 80,
+   "points": 1124.8,
+   "roster": [
+    "FAZERY",
+    "kodak",
+    "MahaR",
+    "skizzyee",
+    "yoki"
+   ],
+   "playerElo": 1592.6,
+   "teamElo": 1419.3,
+   "rating": 1505.9
+  },
+  {
+   "team": "BASEMENT BOYS",
+   "rank": 81,
+   "points": 1097.1,
+   "roster": [
+    "kAlash",
+    "kr1vda",
+    "maggent",
+    "OWNER",
+    "Tr0ublE"
+   ],
+   "playerElo": 1566.1,
+   "teamElo": 1330.2,
+   "rating": 1448.2
+  },
+  {
+   "team": "Lazer Cats",
+   "rank": 82,
+   "points": 1097.1,
+   "roster": [
+    "Kiy0o",
+    "Magic",
+    "n0rths",
+    "nikitea",
+    "tripex17"
+   ],
+   "playerElo": 1435.2,
+   "teamElo": 1291.9,
+   "rating": 1363.6
+  },
+  {
+   "team": "ShindeN",
+   "rank": 83,
+   "points": 1095.7,
+   "roster": [
+    "abizz",
+    "guty",
+    "naz",
+    "reNTU",
+    "tom1jed"
+   ],
+   "playerElo": 1591.5,
+   "teamElo": 1456.5,
+   "rating": 1524
+  },
+  {
+   "team": "UPGRADE",
+   "rank": 84,
+   "points": 1094.6,
+   "roster": [
+    "DAN9ARMATURA",
+    "pleynnn",
+    "SquEzxc",
+    "synyx",
+    "tw1sterzaza"
+   ],
+   "playerElo": 1564.2,
+   "teamElo": 1417.8,
+   "rating": 1491
+  },
+  {
+   "team": "FORZE Reload",
+   "rank": 85,
+   "points": 1094.5,
+   "roster": [
+    "HeCkBNk",
+    "KusMe",
+    "Lack1",
+    "relaxxie",
+    "YumsaN"
+   ],
+   "playerElo": 1680.7,
+   "teamElo": 1405.6,
+   "rating": 1543.1
+  },
+  {
+   "team": "RBLS",
+   "rank": 86,
+   "points": 1093.8,
+   "roster": [
+    "aragornN",
+    "arrozdoce",
+    "Icarus",
+    "Shr",
+    "stadodo"
+   ],
+   "playerElo": 1603.6,
+   "teamElo": 1310.6,
+   "rating": 1457.1
+  },
+  {
+   "team": "Galorys",
+   "rank": 87,
+   "points": 1092.3,
+   "roster": [
+    "destiny",
+    "detr0ittJ",
+    "gbb",
+    "PKL",
+    "tomate"
+   ],
+   "playerElo": 1570,
+   "teamElo": 1419.2,
+   "rating": 1494.6
+  },
+  {
+   "team": "aimclub",
+   "rank": 88,
+   "points": 1082.8,
+   "roster": [
+    "mhN1",
+    "ragga",
+    "waZz",
+    "XELLOW",
+    "zewts"
+   ],
+   "playerElo": 1445.3,
+   "teamElo": 1194,
+   "rating": 1319.6
+  },
+  {
+   "team": "NT",
+   "rank": 89,
+   "points": 1081,
+   "roster": [
+    "fakerealityy",
+    "m4d4ra",
+    "Ryuzak1",
+    "ta9z",
+    "Woro2k"
+   ],
+   "playerElo": 1453.8,
+   "teamElo": 1205.9,
+   "rating": 1329.8
+  },
+  {
+   "team": "ex-INOX",
+   "rank": 90,
+   "points": 1073.5,
+   "roster": [
+    "El1an",
+    "finW",
+    "gooddeph",
+    "k1slll",
+    "m1QUSE"
+   ],
+   "playerElo": 1603.2,
+   "teamElo": 1465.9,
+   "rating": 1534.6
+  },
+  {
+   "team": "Without a Roof",
+   "rank": 91,
+   "points": 1070.6,
+   "roster": [
+    "autimatic",
+    "Brehze",
+    "CeRq",
+    "FaNg",
+    "Stewie2K"
+   ],
+   "playerElo": 1668.6,
+   "teamElo": 1525.1,
+   "rating": 1596.8
+  },
+  {
+   "team": "Alter Ego",
+   "rank": 92,
+   "points": 1069.1,
+   "roster": [
+    "adeX",
+    "Bloody",
+    "laxiee",
+    "PokemoN",
+    "shadiy"
+   ],
+   "playerElo": 1600.4,
+   "teamElo": 1484.6,
+   "rating": 1542.5
+  },
+  {
+   "team": "Omega",
+   "rank": 93,
+   "points": 1067.6,
+   "roster": [
+    "adai",
+    "Aldikon",
+    "Botpa1",
+    "dan4o",
+    "def1zer"
+   ],
+   "playerElo": 1453.2,
+   "teamElo": 1271.9,
+   "rating": 1362.6
+  },
+  {
+   "team": "Bounty Hunters",
+   "rank": 94,
+   "points": 1057.1,
+   "roster": [
+    "KAISER",
+    "pepe",
+    "ponter",
+    "urban0",
+    "zock"
+   ],
+   "playerElo": 1526.8,
+   "teamElo": 1377.1,
+   "rating": 1452
+  },
+  {
+   "team": "CYBERSHOKE",
+   "rank": 95,
+   "points": 1055.5,
+   "roster": [
+    "Alkaren",
+    "alpha",
+    "H4SAN4TOR",
+    "Mokuj1n",
+    "nota"
+   ],
+   "playerElo": 1706.2,
+   "teamElo": 1475.6,
+   "rating": 1590.9
+  },
+  {
+   "team": "BAKS",
+   "rank": 96,
+   "points": 1054.9,
+   "roster": [
+    "danistzz",
+    "glowiing",
+    "Norwi",
+    "turbo",
+    "whisper"
+   ],
+   "playerElo": 1625.6,
+   "teamElo": 1365.4,
+   "rating": 1495.5
+  },
+  {
+   "team": "Spirit Academy",
+   "rank": 97,
+   "points": 1054.5,
+   "roster": [
+    "k0gaSs",
+    "Kiryasoo",
+    "Netrix",
+    "s1nside",
+    "VILBy"
+   ],
+   "playerElo": 1653.4,
+   "teamElo": 1424.6,
+   "rating": 1539
+  },
+  {
+   "team": "BET-M",
+   "rank": 98,
+   "points": 1048.5,
+   "roster": [
+    "bluewh1te",
+    "executor",
+    "Raijin",
+    "z1Nny"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1391.3,
+   "rating": 1370.6
+  },
+  {
+   "team": "ASTRAL",
+   "rank": 99,
+   "points": 1048.3,
+   "roster": [
+    "gxx-",
+    "meowpop",
+    "Neqy",
+    "RaY5ive",
+    "swiz"
+   ],
+   "playerElo": 1495.7,
+   "teamElo": 1325.6,
+   "rating": 1410.6
+  },
+  {
+   "team": "9INE",
+   "rank": 100,
+   "points": 1043.5,
+   "roster": [
+    "b1elany",
+    "flayy",
+    "kraghen",
+    "raalz",
+    "rigoN"
+   ],
+   "playerElo": 1587.5,
+   "teamElo": 1400.9,
+   "rating": 1494.2
+  },
+  {
+   "team": "LAG",
+   "rank": 101,
+   "points": 1040.9,
+   "roster": [
+    "Bwills",
+    "Cryptic",
+    "djay",
+    "Sandman",
+    "SLIGHT"
+   ],
+   "playerElo": 1581.9,
+   "teamElo": 1400.7,
+   "rating": 1491.3
+  },
+  {
+   "team": "GenOne",
+   "rank": 102,
+   "points": 1040.8,
+   "roster": [
+    "bL4SEZ",
+    "Brooxsy",
+    "Djoko",
+    "Keoz",
+    "SIXER"
+   ],
+   "playerElo": 1501.2,
+   "teamElo": 1365.8,
+   "rating": 1433.5
+  },
+  {
+   "team": "WBT Academy",
+   "rank": 103,
+   "points": 1032.6,
+   "roster": [
+    "fl1peR",
+    "kL1o",
+    "marat2k",
+    "NxStep",
+    "tired73"
+   ],
+   "playerElo": 1627.3,
+   "teamElo": 1404.1,
+   "rating": 1515.7
+  },
+  {
+   "team": "The Huns",
+   "rank": 104,
+   "points": 1031.9,
+   "roster": [
+    "Bart4k",
+    "bexyz",
+    "controlez",
+    "Cozen",
+    "DarkMeister"
+   ],
+   "playerElo": 1491.2,
+   "teamElo": 1344.6,
+   "rating": 1417.9
+  },
+  {
+   "team": "Sashi",
+   "rank": 105,
+   "points": 1030.3,
+   "roster": [
+    "acoR",
+    "Anlelele",
+    "Hatz",
+    "TjP",
+    "Zyphon"
+   ],
+   "playerElo": 1438.3,
+   "teamElo": 1383.7,
+   "rating": 1411
+  },
+  {
+   "team": "ex-RUSTEC",
+   "rank": 106,
+   "points": 1015.5,
+   "roster": [
+    "bl1x1",
+    "Brilliance",
+    "jakekeS",
+    "yiksrezo",
+    "youka"
+   ],
+   "playerElo": 1589.6,
+   "teamElo": 1393.7,
+   "rating": 1491.7
+  },
+  {
+   "team": "ENCE",
+   "rank": 107,
+   "points": 1011,
+   "roster": [
+    "HENU",
+    "joeski",
+    "millert",
+    "Schwarz",
+    "teme"
+   ],
+   "playerElo": 1476.7,
+   "teamElo": 1313.8,
+   "rating": 1395.2
+  },
+  {
+   "team": "WW",
+   "rank": 108,
+   "points": 1000.3,
+   "roster": [
+    "kelieN",
+    "m3wsu",
+    "Ryujin",
+    "StRoGo",
+    "tried"
+   ],
+   "playerElo": 1571.9,
+   "teamElo": 1383.8,
+   "rating": 1477.9
+  },
+  {
+   "team": "Just Players",
+   "rank": 109,
+   "points": 999.2,
+   "roster": [
+    "h1te",
+    "sm3t",
+    "sstiNiX",
+    "Temny Prince",
+    "wh1teout"
+   ],
+   "playerElo": 1553.8,
+   "teamElo": 1388.8,
+   "rating": 1471.3
+  },
+  {
+   "team": "Inner Circle Academy",
+   "rank": 110,
+   "points": 997.3,
+   "roster": [
+    "3ippoch",
+    "Flierax",
+    "L1seYoung",
+    "NaYz",
+    "Tamefear"
+   ],
+   "playerElo": 1434.4,
+   "teamElo": 1316,
+   "rating": 1375.2
+  },
+  {
+   "team": "Rune Eaters",
+   "rank": 111,
+   "points": 995.2,
+   "roster": [
+    "demente",
+    "dukefissura",
+    "forkyz",
+    "her1tage",
+    "noni"
+   ],
+   "playerElo": 1560.8,
+   "teamElo": 1286.6,
+   "rating": 1423.7
+  },
+  {
+   "team": "Turma do Pagode",
+   "rank": 112,
+   "points": 989.1,
+   "roster": [
+    "matios",
+    "naitte",
+    "pesadelo",
+    "Tuurtle",
+    "WOOD7"
+   ],
+   "playerElo": 1547.3,
+   "teamElo": 1400.8,
+   "rating": 1474.1
+  },
+  {
+   "team": "Butterfly",
+   "rank": 113,
+   "points": 987.1,
+   "roster": [
+    "ayano",
+    "Forester",
+    "k1ssly",
+    "Kurama",
+    "nitzie"
+   ],
+   "playerElo": 1586.4,
+   "teamElo": 1378.6,
+   "rating": 1482.5
+  },
+  {
+   "team": "The Last Resort",
+   "rank": 114,
+   "points": 986.1,
+   "roster": [
+    "arTisT",
+    "bevve",
+    "Extinct",
+    "Girafffe",
+    "Vacancy"
+   ],
+   "playerElo": 1473.8,
+   "teamElo": 1307.5,
+   "rating": 1390.7
+  },
+  {
+   "team": "Johnny Speeds",
+   "rank": 115,
+   "points": 985.6,
+   "roster": [
+    "bsover",
+    "draken",
+    "hampus",
+    "Rack",
+    "Svedjehed"
+   ],
+   "playerElo": 1487.7,
+   "teamElo": 1375.5,
+   "rating": 1431.6
+  },
+  {
+   "team": "SPARTA",
+   "rank": 116,
+   "points": 984.3,
+   "roster": [
+    "El1an",
+    "glowiing",
+    "interz",
+    "NickelBack",
+    "TRAVIS"
+   ],
+   "playerElo": 1609.3,
+   "teamElo": 1381,
+   "rating": 1495.2
+  },
+  {
+   "team": "HAVU",
+   "rank": 117,
+   "points": 982.5,
+   "roster": [
+    "8Juho8",
+    "Alxc",
+    "ottob",
+    "p3kko",
+    "uli"
+   ],
+   "playerElo": 1483.7,
+   "teamElo": 1272.8,
+   "rating": 1378.3
+  },
+  {
+   "team": "STATE",
+   "rank": 118,
+   "points": 982,
+   "roster": [
+    "Altekz",
+    "kwezz",
+    "Queenix",
+    "sL1m3",
+    "Zanto"
+   ],
+   "playerElo": 1523,
+   "teamElo": 1310,
+   "rating": 1416.5
+  },
+  {
+   "team": "DEPO",
+   "rank": 119,
+   "points": 976.7,
+   "roster": [
+    "buster",
+    "Krad",
+    "sh1seido",
+    "shoxs",
+    "wetfy"
+   ],
+   "playerElo": 1505.5,
+   "teamElo": 1265,
+   "rating": 1385.2
+  },
+  {
+   "team": "Illyrians",
+   "rank": 120,
+   "points": 960,
+   "roster": [
+    "ammar",
+    "BledarD",
+    "cerber",
+    "Lewis",
+    "rosoneriii"
+   ],
+   "playerElo": 1529.3,
+   "teamElo": 1296.9,
+   "rating": 1413.1
+  },
+  {
+   "team": "PCIFIC",
+   "rank": 121,
+   "points": 959.2,
+   "roster": [
+    "jresy",
+    "lugseN",
+    "oyesil",
+    "scolleN"
+   ],
+   "playerElo": 1225.2,
+   "teamElo": 1318.6,
+   "rating": 1271.9
+  },
+  {
+   "team": "Rare Atom",
+   "rank": 122,
+   "points": 956,
+   "roster": [
+    "3gl",
+    "ChildKing",
+    "kaze",
+    "L1haNg",
+    "Summer"
+   ],
+   "playerElo": 1602.7,
+   "teamElo": 1387.1,
+   "rating": 1494.9
+  },
+  {
+   "team": "EAC",
+   "rank": 123,
+   "points": 955.4,
+   "roster": [
+    "anber",
+    "bekker",
+    "Fessor",
+    "n1Xen",
+    "sSen"
+   ],
+   "playerElo": 1509,
+   "teamElo": 1316,
+   "rating": 1412.5
+  },
+  {
+   "team": "Leo",
+   "rank": 124,
+   "points": 955.1,
+   "roster": [
+    "aimy",
+    "drac",
+    "leen",
+    "next1me",
+    "Tarkky"
+   ],
+   "playerElo": 1498.7,
+   "teamElo": 1335.1,
+   "rating": 1416.9
+  },
+  {
+   "team": "Marsborne",
+   "rank": 125,
+   "points": 955,
+   "roster": [
+    "freshie",
+    "Grizz",
+    "nicx",
+    "ogwizard",
+    "WUMBO"
+   ],
+   "playerElo": 1543.8,
+   "teamElo": 1454.3,
+   "rating": 1499
+  },
+  {
+   "team": "Abyssal",
+   "rank": 126,
+   "points": 949.5,
+   "roster": [
+    "blood",
+    "dangeR",
+    "Forleks",
+    "vinhy",
+    "zune"
+   ],
+   "playerElo": 1468.5,
+   "teamElo": 1366,
+   "rating": 1417.3
+  },
+  {
+   "team": "Lavked",
+   "rank": 127,
+   "points": 943.2,
+   "roster": [
+    "azukay",
+    "FREXEMP",
+    "k4nfuz",
+    "takanashi",
+    "xm1nd"
+   ],
+   "playerElo": 1431.6,
+   "teamElo": 1330.1,
+   "rating": 1380.8
+  },
+  {
+   "team": "Off Chops",
+   "rank": 128,
+   "points": 935.5,
+   "roster": [
+    "damyo",
+    "dexter",
+    "Gratisfaction",
+    "Liazz",
+    "viridian"
+   ],
+   "playerElo": 1619.2,
+   "teamElo": 1343.3,
+   "rating": 1481.3
+  },
+  {
+   "team": "G2 Ares",
+   "rank": 129,
+   "points": 935.2,
+   "roster": [
+    "hitori",
+    "Junyme",
+    "SHiNE",
+    "TMKj",
+    "yksjupe"
+   ],
+   "playerElo": 1474.3,
+   "teamElo": 1278.9,
+   "rating": 1376.6
+  },
+  {
+   "team": "ex-6666",
+   "rank": 130,
+   "points": 935.2,
+   "roster": [
+    "amster",
+    "kL1o",
+    "rendysky",
+    "skcH",
+    "stefienson"
+   ],
+   "playerElo": 1496.5,
+   "teamElo": 1320.4,
+   "rating": 1408.4
+  },
+  {
+   "team": "Fire Flux",
+   "rank": 131,
+   "points": 929,
+   "roster": [
+    "Cizzx",
+    "Quality",
+    "xEternaLxx",
+    "zemix",
+    "zer0UKY"
+   ],
+   "playerElo": 1593.7,
+   "teamElo": 1374.3,
+   "rating": 1484
+  },
+  {
+   "team": "OG",
+   "rank": 132,
+   "points": 928.3,
+   "roster": [
+    "adamb",
+    "bodyy",
+    "cadiaN",
+    "pr1metapz",
+    "spooke"
+   ],
+   "playerElo": 1607.7,
+   "teamElo": 1417.9,
+   "rating": 1512.8
+  },
+  {
+   "team": "Bushido Wildcats",
+   "rank": 133,
+   "points": 927,
+   "roster": [
+    "cacan",
+    "cadnyx",
+    "Darendeli",
+    "Muk0s",
+    "Vej"
+   ],
+   "playerElo": 1506.8,
+   "teamElo": 1328.6,
+   "rating": 1417.7
+  },
+  {
+   "team": "ex-CYBERSHOKE",
+   "rank": 134,
+   "points": 923.1,
+   "roster": [
+    "Alkaren",
+    "alpha",
+    "Mokuj1n",
+    "nota",
+    "yiksrezo"
+   ],
+   "playerElo": 1673,
+   "teamElo": 1351.7,
+   "rating": 1512.3
+  },
+  {
+   "team": "mellren",
+   "rank": 135,
+   "points": 920.1,
+   "roster": [
+    "lollipop21k",
+    "Maksilvl",
+    "mdl",
+    "menddel",
+    "shootic"
+   ],
+   "playerElo": 1552.6,
+   "teamElo": 1355.6,
+   "rating": 1454.1
+  },
+  {
+   "team": "HYPERSPIRIT",
+   "rank": 136,
+   "points": 916.9,
+   "roster": [
+    "Ciocardau",
+    "d1maje",
+    "Q-Q",
+    "Scr0b",
+    "starplajerz"
+   ],
+   "playerElo": 1413.6,
+   "teamElo": 1280.2,
+   "rating": 1346.9
+  },
+  {
+   "team": "Saint Sinners",
+   "rank": 137,
+   "points": 914.1,
+   "roster": [
+    "Caleyy",
+    "deb0",
+    "halfjix",
+    "iRV1NG",
+    "pavlysha666"
+   ],
+   "playerElo": 1521,
+   "teamElo": 1296.5,
+   "rating": 1408.7
+  },
+  {
+   "team": "Ground Zero",
+   "rank": 138,
+   "points": 911.4,
+   "roster": [
+    "apocdud",
+    "hazr",
+    "Omichella",
+    "sliimey",
+    "vision"
+   ],
+   "playerElo": 1485.5,
+   "teamElo": 1401.5,
+   "rating": 1443.5
+  },
+  {
+   "team": "6yuBoJlbl",
+   "rank": 139,
+   "points": 911.2,
+   "roster": [
+    "ICY",
+    "neaLaN",
+    "Pump",
+    "stratefly",
+    "tasman"
+   ],
+   "playerElo": 1419.9,
+   "teamElo": 1218.2,
+   "rating": 1319
+  },
+  {
+   "team": "Procyon",
+   "rank": 140,
+   "points": 905,
+   "roster": [
+    "laser",
+    "lenci",
+    "MaxOff",
+    "next",
+    "pavv"
+   ],
+   "playerElo": 1453.8,
+   "teamElo": 1282.1,
+   "rating": 1368
+  },
+  {
+   "team": "Nordic Partners",
+   "rank": 141,
+   "points": 901.2,
+   "roster": [
+    "k1to",
+    "Marix",
+    "Maze",
+    "Muciek",
+    "myltsi"
+   ],
+   "playerElo": 1473.3,
+   "teamElo": 1275.7,
+   "rating": 1374.5
+  },
+  {
+   "team": "Tropa do KinGui",
+   "rank": 142,
+   "points": 890.9,
+   "roster": [
+    "ALLE",
+    "ckzao",
+    "drg",
+    "lash",
+    "xureba"
+   ],
+   "playerElo": 1450.4,
+   "teamElo": 1254.2,
+   "rating": 1352.3
+  },
+  {
+   "team": "Low Cortisol BR",
+   "rank": 143,
+   "points": 875.5,
+   "roster": [
+    "fokiu",
+    "levi",
+    "stormzyn",
+    "t9rnay",
+    "zede"
+   ],
+   "playerElo": 1373.8,
+   "teamElo": 1324.1,
+   "rating": 1348.9
+  },
+  {
+   "team": "Falcons Force",
+   "rank": 144,
+   "points": 857.6,
+   "roster": [
+    "clockzi",
+    "grecu",
+    "NucleonZ",
+    "Tapewaare",
+    "VENO"
+   ],
+   "playerElo": 1370.3,
+   "teamElo": 1278,
+   "rating": 1324.1
+  },
+  {
+   "team": "MOUZ NXT",
+   "rank": 145,
+   "points": 853,
+   "roster": [
+    "ay0k",
+    "deeN",
+    "eSx",
+    "mixer",
+    "Nikodeon"
+   ],
+   "playerElo": 1358,
+   "teamElo": 1248.1,
+   "rating": 1303
+  },
+  {
+   "team": "Misa",
+   "rank": 146,
+   "points": 852.3,
+   "roster": [
+    "cyber",
+    "EMSTAR",
+    "h0kz",
+    "souv",
+    "Zuedsta"
+   ],
+   "playerElo": 1406.8,
+   "teamElo": 1245.7,
+   "rating": 1326.3
+  },
+  {
+   "team": "INOX Division",
+   "rank": 147,
+   "points": 852.3,
+   "roster": [
+    "FenomeN",
+    "finW",
+    "k0s",
+    "k1slll",
+    "notineki"
+   ],
+   "playerElo": 1613.3,
+   "teamElo": 1470.2,
+   "rating": 1541.8
+  },
+  {
+   "team": "SAW Youngsters",
+   "rank": 148,
+   "points": 847.9,
+   "roster": [
+    "Jayy2s",
+    "jERK0z",
+    "M1KA",
+    "snowiee",
+    "tuxa"
+   ],
+   "playerElo": 1401.3,
+   "teamElo": 1248.1,
+   "rating": 1324.7
+  },
+  {
+   "team": "NAOCOPULAS",
+   "rank": 149,
+   "points": 845.9,
+   "roster": [
+    "Ceruttera",
+    "diozera",
+    "fks",
+    "nardes",
+    "NEKIZ"
+   ],
+   "playerElo": 1458.3,
+   "teamElo": 1227.4,
+   "rating": 1342.9
+  },
+  {
+   "team": "Rooster",
+   "rank": 150,
+   "points": 843.8,
+   "roster": [
+    "chelleos",
+    "cookie",
+    "foggers",
+    "rekonz",
+    "SkulL"
+   ],
+   "playerElo": 1304.8,
+   "teamElo": 1338.4,
+   "rating": 1321.6
+  },
+  {
+   "team": "LFO 10",
+   "rank": 151,
+   "points": 837.2,
+   "roster": [
+    "dan1",
+    "dottie",
+    "flaw",
+    "L00m1",
+    "Sapec"
+   ],
+   "playerElo": 1340.1,
+   "teamElo": 1200,
+   "rating": 1270.1
+  },
+  {
+   "team": "INFINITE",
+   "rank": 152,
+   "points": 831.5,
+   "roster": [
+    "Blytz",
+    "Dytor",
+    "kreaz",
+    "mhN1",
+    "sl3nd"
+   ],
+   "playerElo": 1584.6,
+   "teamElo": 1306.3,
+   "rating": 1445.5
+  },
+  {
+   "team": "OG",
+   "rank": 153,
+   "points": 831,
+   "roster": [
+    "bodyy",
+    "Chucky",
+    "Ex3rcice",
+    "nut nut",
+    "spooke"
+   ],
+   "playerElo": 1559.6,
+   "teamElo": 1417.9,
+   "rating": 1488.8
+  },
+  {
+   "team": "Overtake Sector",
+   "rank": 154,
+   "points": 821.7,
+   "roster": [
+    "corim",
+    "intra",
+    "jason",
+    "LEARSI",
+    "Umar"
+   ],
+   "playerElo": 1511.5,
+   "teamElo": 1355.9,
+   "rating": 1433.7
+  },
+  {
+   "team": "Yawara",
+   "rank": 155,
+   "points": 815.4,
+   "roster": [
+    "brn$",
+    "deemO",
+    "j0w",
+    "tele"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1253.3,
+   "rating": 1301.7
+  },
+  {
+   "team": "PAQT",
+   "rank": 156,
+   "points": 813.2,
+   "roster": [
+    "raiNyyy",
+    "stratefly",
+    "TIKI1769",
+    "wEAVER"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1282.6,
+   "rating": 1316.3
+  },
+  {
+   "team": "Phantom Academy",
+   "rank": 157,
+   "points": 804.7,
+   "roster": [
+    "Ayteel",
+    "Brain47",
+    "Dr3nquu",
+    "kalyambys",
+    "La1roN"
+   ],
+   "playerElo": 1453.4,
+   "teamElo": 1222.2,
+   "rating": 1337.8
+  },
+  {
+   "team": "Vexar",
+   "rank": 158,
+   "points": 799,
+   "roster": [
+    "ADntZ",
+    "Bottega666",
+    "datet",
+    "KEEMBO",
+    "obsward"
+   ],
+   "playerElo": 1507.1,
+   "teamElo": 1310.4,
+   "rating": 1408.8
+  },
+  {
+   "team": "LPH",
+   "rank": 159,
+   "points": 795.9,
+   "roster": [
+    "d0mZ1k",
+    "Fajr",
+    "KAD1M",
+    "lojzo",
+    "N1KOLAJ"
+   ],
+   "playerElo": 1372.9,
+   "teamElo": 1327.6,
+   "rating": 1350.3
+  },
+  {
+   "team": "Kaleido",
+   "rank": 160,
+   "points": 794.6,
+   "roster": [
+    "chuzhongT",
+    "expSasiKi",
+    "rage",
+    "SPine",
+    "suki"
+   ],
+   "playerElo": 1518.6,
+   "teamElo": 1306.7,
+   "rating": 1412.6
+  },
+  {
+   "team": "Young TigeRES",
+   "rank": 161,
+   "points": 790.6,
+   "roster": [
+    "Gashhhi4",
+    "motya",
+    "tronic",
+    "z3ndy"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1255.9,
+   "rating": 1303
+  },
+  {
+   "team": "Isurus",
+   "rank": 162,
+   "points": 788.8,
+   "roster": [
+    "atarax1a",
+    "deco",
+    "dott1",
+    "Hezz",
+    "rzk"
+   ],
+   "playerElo": 1451.5,
+   "teamElo": 1306.5,
+   "rating": 1379
+  },
+  {
+   "team": "Quintessence",
+   "rank": 163,
+   "points": 785.9,
+   "roster": [
+    "dehier",
+    "Electro",
+    "fade",
+    "kemi",
+    "L4F"
+   ],
+   "playerElo": 1592.9,
+   "teamElo": 1480.8,
+   "rating": 1536.9
+  },
+  {
+   "team": "megoshort",
+   "rank": 164,
+   "points": 784.2,
+   "roster": [
+    "jayzaR",
+    "robiin",
+    "Siz",
+    "Twinkey",
+    "zen"
+   ],
+   "playerElo": 1425.8,
+   "teamElo": 1240.2,
+   "rating": 1333
+  },
+  {
+   "team": "THUNDER dOWNUNDER",
+   "rank": 165,
+   "points": 782.8,
+   "roster": [
+    "aliStair",
+    "asap",
+    "dexter",
+    "Liazz",
+    "TjP"
+   ],
+   "playerElo": 1674.8,
+   "teamElo": 1661.2,
+   "rating": 1668
+  },
+  {
+   "team": "ex-RUBY",
+   "rank": 166,
+   "points": 781.1,
+   "roster": [
+    "H4SAN4TOR",
+    "relaxxie",
+    "robo",
+    "sh1nejezzz",
+    "YumsaN"
+   ],
+   "playerElo": 1737.9,
+   "teamElo": 1468,
+   "rating": 1603
+  },
+  {
+   "team": "Enjoy",
+   "rank": 167,
+   "points": 775.8,
+   "roster": [
+    "flawix",
+    "kurosa",
+    "nbl",
+    "reyoz",
+    "sh1geo"
+   ],
+   "playerElo": 1418.4,
+   "teamElo": 1453.9,
+   "rating": 1436.1
+  },
+  {
+   "team": "Just Swing",
+   "rank": 168,
+   "points": 774.6,
+   "roster": [
+    "Daniel",
+    "gas",
+    "Purely",
+    "sATOR1",
+    "skrr"
+   ],
+   "playerElo": 1529.8,
+   "teamElo": 1232,
+   "rating": 1380.9
+  },
+  {
+   "team": "regain",
+   "rank": 169,
+   "points": 772.6,
+   "roster": [
+    "fuzenko",
+    "grape",
+    "sasha",
+    "z0mb1e",
+    "Zucar"
+   ],
+   "playerElo": 1428.2,
+   "teamElo": 1292.8,
+   "rating": 1360.5
+  },
+  {
+   "team": "Prestige",
+   "rank": 170,
+   "points": 769.8,
+   "roster": [
+    "fejtZ",
+    "Jelo",
+    "N4XX1S",
+    "oopee",
+    "qx"
+   ],
+   "playerElo": 1380.6,
+   "teamElo": 1227.3,
+   "rating": 1304
+  },
+  {
+   "team": "Desi Boyz",
+   "rank": 171,
+   "points": 768.8,
+   "roster": [
+    "mason",
+    "Momo",
+    "Pluto",
+    "Shooter",
+    "Taqi"
+   ],
+   "playerElo": 1379.4,
+   "teamElo": 1159.6,
+   "rating": 1269.5
+  },
+  {
+   "team": "BORRACHEIROS",
+   "rank": 172,
+   "points": 762.7,
+   "roster": [
+    "fl4sh",
+    "k9izer",
+    "Lacerda",
+    "trindade",
+    "zock9"
+   ],
+   "playerElo": 1395.3,
+   "teamElo": 1326.7,
+   "rating": 1361
+  },
+  {
+   "team": "DONSTU",
+   "rank": 173,
+   "points": 762.6,
+   "roster": [
+    "Due1yant",
+    "gleb86rus",
+    "NeoLife",
+    "phorate",
+    "takanashi"
+   ],
+   "playerElo": 1401.8,
+   "teamElo": 1225.5,
+   "rating": 1313.6
+  },
+  {
+   "team": "Noir Verse",
+   "rank": 174,
+   "points": 761.8,
+   "roster": [
+    "kirxttu",
+    "Naginat",
+    "Santuriano",
+    "wh1temink",
+    "xeNji"
+   ],
+   "playerElo": 1322.3,
+   "teamElo": 1251.8,
+   "rating": 1287.1
+  },
+  {
+   "team": "PsychoFace",
+   "rank": 175,
+   "points": 758.7,
+   "roster": [
+    "abiraju",
+    "eightz999",
+    "facecrack",
+    "lov1kus",
+    "PsychoDoctor"
+   ],
+   "playerElo": 1514.3,
+   "teamElo": 1336.3,
+   "rating": 1425.3
+  },
+  {
+   "team": "INFURITY",
+   "rank": 176,
+   "points": 758.2,
+   "roster": [
+    "AwaykeN",
+    "CHANKY",
+    "oontoma",
+    "shyyne",
+    "sirius"
+   ],
+   "playerElo": 1432.3,
+   "teamElo": 1207.1,
+   "rating": 1319.7
+  },
+  {
+   "team": "Ryvex",
+   "rank": 177,
+   "points": 756.8,
+   "roster": [
+    "jeyN",
+    "N0R1",
+    "oskvr",
+    "swaggy",
+    "wfn"
+   ],
+   "playerElo": 1269.4,
+   "teamElo": 1182.5,
+   "rating": 1225.9
+  },
+  {
+   "team": "benched gods",
+   "rank": 178,
+   "points": 756.6,
+   "roster": [
+    "facer",
+    "K014NZ",
+    "norescue",
+    "Wign",
+    "yoyoS2"
+   ],
+   "playerElo": 1340.9,
+   "teamElo": 1244.5,
+   "rating": 1292.7
+  },
+  {
+   "team": "KOLESIE",
+   "rank": 179,
+   "points": 756.5,
+   "roster": [
+    "b1elany",
+    "ex1st",
+    "fr3nd",
+    "innocent",
+    "Qlocuu"
+   ],
+   "playerElo": 1617.2,
+   "teamElo": 1412.5,
+   "rating": 1514.9
+  },
+  {
+   "team": "Banda Chuya",
+   "rank": 180,
+   "points": 755.1,
+   "roster": [
+    "AdrieN",
+    "maaryy",
+    "Showk",
+    "tomiko"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1182.3,
+   "rating": 1266.1
+  },
+  {
+   "team": "Vitalem Aerem",
+   "rank": 181,
+   "points": 751,
+   "roster": [
+    "B1NGO",
+    "lan",
+    "ProKiller",
+    "rain",
+    "Roninbaby"
+   ],
+   "playerElo": 1489.9,
+   "teamElo": 1270,
+   "rating": 1379.9
+  },
+  {
+   "team": "MAYBE",
+   "rank": 182,
+   "points": 747.7,
+   "roster": [
+    "Awi4",
+    "edixenn",
+    "m4d4ra",
+    "shallthing",
+    "thirtythird"
+   ],
+   "playerElo": 1368.6,
+   "teamElo": 1106.6,
+   "rating": 1237.6
+  },
+  {
+   "team": "Chicken Coop",
+   "rank": 183,
+   "points": 742.2,
+   "roster": [
+    "Crisp",
+    "Drop",
+    "jared",
+    "REKMEISTER"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1273.1,
+   "rating": 1311.6
+  },
+  {
+   "team": "Walczaki",
+   "rank": 184,
+   "points": 741.5,
+   "roster": [
+    "bajmi",
+    "olimp",
+    "reiko",
+    "SaMey",
+    "sNx"
+   ],
+   "playerElo": 1287.9,
+   "teamElo": 1280.8,
+   "rating": 1284.4
+  },
+  {
+   "team": "Iowa Stormboar",
+   "rank": 185,
+   "points": 741,
+   "roster": [
+    "aelor",
+    "H0NeST",
+    "Scorchyy",
+    "TyRa",
+    "Valter0k"
+   ],
+   "playerElo": 1415.8,
+   "teamElo": 1250.8,
+   "rating": 1333.3
+  },
+  {
+   "team": "DETONATE",
+   "rank": 186,
+   "points": 740.2,
+   "roster": [
+    "carN",
+    "chante",
+    "CrePoW",
+    "ReFuZR",
+    "tatm"
+   ],
+   "playerElo": 1371.2,
+   "teamElo": 1117.5,
+   "rating": 1244.4
+  },
+  {
+   "team": "KZG",
+   "rank": 187,
+   "points": 735.5,
+   "roster": [
+    "Estate",
+    "Hassie",
+    "Kras",
+    "Mingovi",
+    "Samuukxs"
+   ],
+   "playerElo": 1192.2,
+   "teamElo": 1162,
+   "rating": 1177.1
+  },
+  {
+   "team": "Drama",
+   "rank": 188,
+   "points": 732.1,
+   "roster": [
+    "andr1x",
+    "Chill",
+    "choiv7",
+    "DEPRESHN",
+    "Goody"
+   ],
+   "playerElo": 1407.5,
+   "teamElo": 1264.3,
+   "rating": 1335.9
+  },
+  {
+   "team": "TitanFlow",
+   "rank": 189,
+   "points": 726.9,
+   "roster": [
+    "Henma",
+    "keeisen",
+    "Saiman Strit",
+    "ves111",
+    "ZzZoOm"
+   ],
+   "playerElo": 1461.6,
+   "teamElo": 1355.6,
+   "rating": 1408.6
+  },
+  {
+   "team": "Azuolas",
+   "rank": 190,
+   "points": 724.4,
+   "roster": [
+    "maty",
+    "Sh1karee",
+    "StreakN",
+    "yakuza"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1200.8,
+   "rating": 1275.4
+  },
+  {
+   "team": "Gothic",
+   "rank": 191,
+   "points": 722.1,
+   "roster": [
+    "Get_Jeka",
+    "m2",
+    "Ryujin",
+    "shg",
+    "tokyoshi"
+   ],
+   "playerElo": 1396.5,
+   "teamElo": 1110.6,
+   "rating": 1253.5
+  },
+  {
+   "team": "KUUSAMO",
+   "rank": 192,
+   "points": 722,
+   "roster": [
+    "epik",
+    "Keksimage",
+    "Matz",
+    "osku",
+    "rbm"
+   ],
+   "playerElo": 1257.8,
+   "teamElo": 1172.9,
+   "rating": 1215.4
+  },
+  {
+   "team": "DNK",
+   "rank": 193,
+   "points": 721.9,
+   "roster": [
+    "CoolezW",
+    "dethera",
+    "jtski557",
+    "syr1n"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1040.7,
+   "rating": 1195.4
+  },
+  {
+   "team": "Mira",
+   "rank": 194,
+   "points": 721.3,
+   "roster": [
+    "bacc",
+    "felps",
+    "fokiu",
+    "pesadelo",
+    "reNTU"
+   ],
+   "playerElo": 1494.1,
+   "teamElo": 1442.2,
+   "rating": 1468.1
+  },
+  {
+   "team": "ALKA",
+   "rank": 195,
+   "points": 718.3,
+   "roster": [
+    "bnc",
+    "cerolzin",
+    "proSHOW",
+    "puni",
+    "vinaabEAST"
+   ],
+   "playerElo": 1405.7,
+   "teamElo": 1230.1,
+   "rating": 1317.9
+  },
+  {
+   "team": "Optibet",
+   "rank": 196,
+   "points": 715.7,
+   "roster": [
+    "cgk",
+    "ChipaaN",
+    "dod02k",
+    "OXFROG",
+    "whiplash1"
+   ],
+   "playerElo": 1239.8,
+   "teamElo": 1117.9,
+   "rating": 1178.8
+  },
+  {
+   "team": "Lilmix",
+   "rank": 197,
+   "points": 715.4,
+   "roster": [
+    "chucker",
+    "macke",
+    "p1ke",
+    "Tqezo",
+    "Wonder"
+   ],
+   "playerElo": 1337.1,
+   "teamElo": 1135.2,
+   "rating": 1236.1
+  },
+  {
+   "team": "Lavked",
+   "rank": 198,
+   "points": 713.8,
+   "roster": [
+    "1NVISIBLEE",
+    "KENSI",
+    "riskyb0b",
+    "solb",
+    "xm1nd"
+   ],
+   "playerElo": 1501.9,
+   "teamElo": 1330.1,
+   "rating": 1416
+  },
+  {
+   "team": "SINQU",
+   "rank": 199,
+   "points": 713.7,
+   "roster": [
+    "doivo",
+    "Eem3l1",
+    "Heke",
+    "imbaemba",
+    "MikOne"
+   ],
+   "playerElo": 1189.6,
+   "teamElo": 1015.8,
+   "rating": 1102.7
+  },
+  {
+   "team": "MASONIC",
+   "rank": 200,
+   "points": 709.7,
+   "roster": [
+    "b0RUP",
+    "Botman",
+    "Bukhavez",
+    "kralle",
+    "Slexa"
+   ],
+   "playerElo": 1385.2,
+   "teamElo": 1241.8,
+   "rating": 1313.5
+  },
+  {
+   "team": "RED Canids Academy",
+   "rank": 201,
+   "points": 709.1,
+   "roster": [
+    "FasteR",
+    "gtw",
+    "n1cks",
+    "rafa",
+    "sanc"
+   ],
+   "playerElo": 1436.5,
+   "teamElo": 1279.6,
+   "rating": 1358
+  },
+  {
+   "team": "Mindfreak",
+   "rank": 202,
+   "points": 708.3,
+   "roster": [
+    "74LOR",
+    "Bay",
+    "kairo",
+    "lawlkay",
+    "phoebe"
+   ],
+   "playerElo": 1345.4,
+   "teamElo": 1283.6,
+   "rating": 1314.5
+  },
+  {
+   "team": "Atreides",
+   "rank": 203,
+   "points": 706.7,
+   "roster": [
+    "Chill",
+    "DEPRESHN",
+    "Goody",
+    "Nivera",
+    "Python"
+   ],
+   "playerElo": 1414.4,
+   "teamElo": 1266.3,
+   "rating": 1340.3
+  },
+  {
+   "team": "Four Magic",
+   "rank": 204,
+   "points": 704.6,
+   "roster": [
+    "GeGo",
+    "REL",
+    "sensey",
+    "statikS",
+    "XADE"
+   ],
+   "playerElo": 1361.1,
+   "teamElo": 1135.1,
+   "rating": 1248.1
+  },
+  {
+   "team": "AM",
+   "rank": 205,
+   "points": 702.1,
+   "roster": [
+    "Altekz",
+    "k1to",
+    "L00m1",
+    "Marix",
+    "myltsi"
+   ],
+   "playerElo": 1517.5,
+   "teamElo": 1394.6,
+   "rating": 1456
+  },
+  {
+   "team": "Morningstar",
+   "rank": 206,
+   "points": 701.8,
+   "roster": [
+    "Apraki",
+    "fineshine52",
+    "Freeman",
+    "Terryyy"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1391.6,
+   "rating": 1370.8
+  },
+  {
+   "team": "KAMUI",
+   "rank": 207,
+   "points": 701.8,
+   "roster": [
+    "262",
+    "9amaterasu9",
+    "Alpina",
+    "Kaname",
+    "Scr4pi"
+   ],
+   "playerElo": 1371.6,
+   "teamElo": 1234.3,
+   "rating": 1302.9
+  },
+  {
+   "team": "Spirit Academy Green",
+   "rank": 208,
+   "points": 700,
+   "roster": [
+    "d3nks",
+    "flytex",
+    "hyp3else",
+    "maun",
+    "sae"
+   ],
+   "playerElo": 1440.8,
+   "teamElo": 1315,
+   "rating": 1377.9
+  },
+  {
+   "team": "Sashi",
+   "rank": 209,
+   "points": 697.9,
+   "roster": [
+    "acoR",
+    "Beccie",
+    "Cabbi",
+    "MistR",
+    "Zyphon"
+   ],
+   "playerElo": 1551.3,
+   "teamElo": 1383.7,
+   "rating": 1467.5
+  },
+  {
+   "team": "ARCRED",
+   "rank": 210,
+   "points": 694.1,
+   "roster": [
+    "DSSj",
+    "Get_Jeka",
+    "Raijin",
+    "Ryujin",
+    "synyx"
+   ],
+   "playerElo": 1544.3,
+   "teamElo": 1385.2,
+   "rating": 1464.7
+  },
+  {
+   "team": "Drip Too Hard",
+   "rank": 211,
+   "points": 691.1,
+   "roster": [
+    "aNdu",
+    "mASKED",
+    "rud",
+    "Sapec",
+    "tein"
+   ],
+   "playerElo": 1380.8,
+   "teamElo": 1368,
+   "rating": 1374.4
+  },
+  {
+   "team": "Honvéd",
+   "rank": 212,
+   "points": 690.7,
+   "roster": [
+    "esor",
+    "excien",
+    "marTineZ",
+    "noleN",
+    "zs0lt1"
+   ],
+   "playerElo": 1281.2,
+   "teamElo": 1196.1,
+   "rating": 1238.6
+  },
+  {
+   "team": "EMPIRE",
+   "rank": 213,
+   "points": 688.2,
+   "roster": [
+    "ayaneuu",
+    "BAGEL",
+    "C0C0",
+    "Walco"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1229.9,
+   "rating": 1289.9
+  },
+  {
+   "team": "Toobisie",
+   "rank": 214,
+   "points": 688.1,
+   "roster": [
+    "byali",
+    "dycha",
+    "hades",
+    "mASKED",
+    "Sobol"
+   ],
+   "playerElo": 1470.1,
+   "teamElo": 1264.4,
+   "rating": 1367.3
+  },
+  {
+   "team": "The Golden Horde",
+   "rank": 215,
+   "points": 687.6,
+   "roster": [
+    "aRTYSAN",
+    "dijarom",
+    "forzaN",
+    "lyoli",
+    "regoshka"
+   ],
+   "playerElo": 1473.4,
+   "teamElo": 1344.2,
+   "rating": 1408.8
+  },
+  {
+   "team": "NEXORA",
+   "rank": 216,
+   "points": 682.9,
+   "roster": [
+    "matusik",
+    "Pryan3ch",
+    "VRONSKY"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1193.2,
+   "rating": 1271.6
+  },
+  {
+   "team": "MIBR fe",
+   "rank": 217,
+   "points": 682,
+   "roster": [
+    "Dani",
+    "GaBi",
+    "Olga",
+    "poppins",
+    "yungher"
+   ],
+   "playerElo": 1393.9,
+   "teamElo": 1299.2,
+   "rating": 1346.6
+  },
+  {
+   "team": "Younglings",
+   "rank": 218,
+   "points": 681.1,
+   "roster": [
+    "arun",
+    "cheerful",
+    "eLa1z",
+    "MoNaTy",
+    "Shed0Z"
+   ],
+   "playerElo": 1387.6,
+   "teamElo": 1311.8,
+   "rating": 1349.7
+  },
+  {
+   "team": "Washed",
+   "rank": 219,
+   "points": 679.3,
+   "roster": [
+    "ANSG1",
+    "kiR",
+    "kroK",
+    "Lucky",
+    "suma"
+   ],
+   "playerElo": 1360,
+   "teamElo": 1411.7,
+   "rating": 1385.9
+  },
+  {
+   "team": "BERG",
+   "rank": 220,
+   "points": 678,
+   "roster": [
+    "Askan",
+    "CrePoW",
+    "KiMaRR",
+    "Rezst",
+    "Tree60"
+   ],
+   "playerElo": 1341.1,
+   "teamElo": 1125.6,
+   "rating": 1233.4
+  },
+  {
+   "team": "Johnny Speeds",
+   "rank": 221,
+   "points": 677,
+   "roster": [
+    "HEAP",
+    "jocab",
+    "Lekr0",
+    "nawwk",
+    "titulus"
+   ],
+   "playerElo": 1600.4,
+   "teamElo": 1375.5,
+   "rating": 1487.9
+  },
+  {
+   "team": "MEIA NOITE",
+   "rank": 222,
+   "points": 673.7,
+   "roster": [
+    "abr",
+    "bsd",
+    "fREQ",
+    "Jerr1",
+    "JOTA"
+   ],
+   "playerElo": 1449.9,
+   "teamElo": 1187,
+   "rating": 1318.5
+  },
+  {
+   "team": "CYBERSHOKE",
+   "rank": 223,
+   "points": 673.2,
+   "roster": [
+    "alpha",
+    "bl1x1",
+    "fluffy",
+    "glowiing",
+    "Mokuj1n"
+   ],
+   "playerElo": 1613.1,
+   "teamElo": 1475.6,
+   "rating": 1544.3
+  },
+  {
+   "team": "Low Cortisol BR",
+   "rank": 224,
+   "points": 672.7,
+   "roster": [
+    "lkz",
+    "revoltz",
+    "sakamoto",
+    "shazn",
+    "stormzyn"
+   ],
+   "playerElo": 1278.1,
+   "teamElo": 1324.1,
+   "rating": 1301.1
+  },
+  {
+   "team": "Bebop",
+   "rank": 225,
+   "points": 669.8,
+   "roster": [
+    "faydett",
+    "iDISBALANCE",
+    "KENSI",
+    "Pipw",
+    "redzed"
+   ],
+   "playerElo": 1436.9,
+   "teamElo": 1251.8,
+   "rating": 1344.4
+  },
+  {
+   "team": "Dark Moon",
+   "rank": 226,
+   "points": 668.4,
+   "roster": [
+    "d3j4vy",
+    "keiyon",
+    "Maison",
+    "modeSavage",
+    "ri0dayungog"
+   ],
+   "playerElo": 1303.7,
+   "teamElo": 1105,
+   "rating": 1204.4
+  },
+  {
+   "team": "DragonClaw",
+   "rank": 227,
+   "points": 667.6,
+   "roster": [
+    "Brylu",
+    "fanatyk",
+    "PeTeRoOo",
+    "przemeklovel",
+    "suonko"
+   ],
+   "playerElo": 1412.2,
+   "teamElo": 1399.3,
+   "rating": 1405.7
+  },
+  {
+   "team": "UNO MILLE",
+   "rank": 228,
+   "points": 666.4,
+   "roster": [
+    "ALLE",
+    "cLd",
+    "drg",
+    "pancc",
+    "remix"
+   ],
+   "playerElo": 1462.1,
+   "teamElo": 1294.1,
+   "rating": 1378.1
+  },
+  {
+   "team": "Glitch",
+   "rank": 229,
+   "points": 666.1,
+   "roster": [
+    "Brillo",
+    "rud",
+    "shaiK",
+    "smekk",
+    "szejn"
+   ],
+   "playerElo": 1490.6,
+   "teamElo": 1303.3,
+   "rating": 1396.9
+  },
+  {
+   "team": "Grêmio",
+   "rank": 230,
+   "points": 665.9,
+   "roster": [
+    "balencyy",
+    "MITHPUTTINI",
+    "s1lent",
+    "souz4h",
+    "yeda"
+   ],
+   "playerElo": 1325.8,
+   "teamElo": 1190.5,
+   "rating": 1258.2
+  },
+  {
+   "team": "Strael Bora",
+   "rank": 231,
+   "points": 665.4,
+   "roster": [
+    "5 Star",
+    "AdaMmMm",
+    "maddeN",
+    "newhope",
+    "Wumbo"
+   ],
+   "playerElo": 1171,
+   "teamElo": 1024.8,
+   "rating": 1097.9
+  },
+  {
+   "team": "Zomblers",
+   "rank": 232,
+   "points": 664.6,
+   "roster": [
+    "CAJUN",
+    "CoolComs",
+    "Pose1doNN",
+    "sml",
+    "twigs"
+   ],
+   "playerElo": 1314.1,
+   "teamElo": 1237.3,
+   "rating": 1275.7
+  },
+  {
+   "team": "Iowa Stormboar",
+   "rank": 233,
+   "points": 660.3,
+   "roster": [
+    "aelor",
+    "jsfeltner",
+    "Scorchyy",
+    "TyRa",
+    "Valter0k"
+   ],
+   "playerElo": 1356.5,
+   "teamElo": 1250.8,
+   "rating": 1303.7
+  },
+  {
+   "team": "brazylijski luz",
+   "rank": 234,
+   "points": 659.4,
+   "roster": [
+    "aimy",
+    "chudy",
+    "elem",
+    "Nami",
+    "next1me"
+   ],
+   "playerElo": 1466.3,
+   "teamElo": 1278.5,
+   "rating": 1372.4
+  },
+  {
+   "team": "THE UNIT",
+   "rank": 235,
+   "points": 659,
+   "roster": [
+    "ad0rfin",
+    "kyrosawa",
+    "nesh",
+    "Northwest",
+    "scarface"
+   ],
+   "playerElo": 1326.1,
+   "teamElo": 1147.6,
+   "rating": 1236.8
+  },
+  {
+   "team": "Privateer",
+   "rank": 236,
+   "points": 658.7,
+   "roster": [
+    "Amqn",
+    "Frazehh",
+    "M1n1maL",
+    "moz",
+    "Prime"
+   ],
+   "playerElo": 1206,
+   "teamElo": 1095.8,
+   "rating": 1150.9
+  },
+  {
+   "team": "roamsfiest",
+   "rank": 237,
+   "points": 658.2,
+   "roster": [
+    "Realyummy",
+    "Sn0w",
+    "TiiREX"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1282.7,
+   "rating": 1316.3
+  },
+  {
+   "team": "Nas",
+   "rank": 238,
+   "points": 655.3,
+   "roster": [
+    "Biuckmt",
+    "Corazz",
+    "Mirorr",
+    "Mort1s",
+    "p5p"
+   ],
+   "playerElo": 1406.6,
+   "teamElo": 1206.7,
+   "rating": 1306.6
+  },
+  {
+   "team": "Betclic",
+   "rank": 239,
+   "points": 654.2,
+   "roster": [
+    "Demho",
+    "Dr3nquu",
+    "eskyy",
+    "hades",
+    "Prism"
+   ],
+   "playerElo": 1537.7,
+   "teamElo": 1431,
+   "rating": 1484.3
+  },
+  {
+   "team": "QUINTESSÊNCIA",
+   "rank": 240,
+   "points": 654,
+   "roster": [
+    "cz1k4",
+    "edv",
+    "lipshawty",
+    "n0page",
+    "prozinszsz"
+   ],
+   "playerElo": 1360.7,
+   "teamElo": 1202.6,
+   "rating": 1281.6
+  },
+  {
+   "team": "Villainous",
+   "rank": 241,
+   "points": 652,
+   "roster": [
+    "bright",
+    "Burglar",
+    "DYLAN",
+    "Jolts",
+    "Sunk"
+   ],
+   "playerElo": 1304.1,
+   "teamElo": 1200.1,
+   "rating": 1252.1
+  },
+  {
+   "team": "ABT",
+   "rank": 242,
+   "points": 651.8,
+   "roster": [
+    "BeiranZz",
+    "blaze",
+    "hK",
+    "Ruy2k",
+    "ThozoR"
+   ],
+   "playerElo": 1325.1,
+   "teamElo": 1240.8,
+   "rating": 1283
+  },
+  {
+   "team": "FarmVille",
+   "rank": 243,
+   "points": 650.4,
+   "roster": [
+    "BeaKie",
+    "calamity",
+    "Signal"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1189,
+   "rating": 1269.5
+  },
+  {
+   "team": "Revenge",
+   "rank": 244,
+   "points": 646.4,
+   "roster": [
+    "aRon",
+    "imyGDx",
+    "Northwest",
+    "nursSSS"
+   ],
+   "playerElo": 1309.4,
+   "teamElo": 1197,
+   "rating": 1253.2
+  },
+  {
+   "team": "5dads",
+   "rank": 245,
+   "points": 642.1,
+   "roster": [
+    "nope",
+    "Oath",
+    "SWANKY",
+    "tajne"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1348.2,
+   "rating": 1349.1
+  },
+  {
+   "team": "Famalicão",
+   "rank": 246,
+   "points": 642,
+   "roster": [
+    "P3R3IIRA",
+    "pr",
+    "rafaxF",
+    "seabraez",
+    "snapy"
+   ],
+   "playerElo": 1389.8,
+   "teamElo": 1126.6,
+   "rating": 1258.2
+  },
+  {
+   "team": "ex-Sashi Academy",
+   "rank": 247,
+   "points": 640.6,
+   "roster": [
+    "Lethj",
+    "Mizi",
+    "Mol011",
+    "noike",
+    "Thom"
+   ],
+   "playerElo": 1261.8,
+   "teamElo": 1175.6,
+   "rating": 1218.7
+  },
+  {
+   "team": "NuTorious",
+   "rank": 248,
+   "points": 639.1,
+   "roster": [
+    "bones",
+    "cmrn",
+    "Fruitcupx",
+    "Kermi",
+    "neight"
+   ],
+   "playerElo": 1357.7,
+   "teamElo": 1123.1,
+   "rating": 1240.4
+  },
+  {
+   "team": "Keyd Stars",
+   "rank": 249,
+   "points": 638.4,
+   "roster": [
+    "CutzMeretz",
+    "lash",
+    "matios",
+    "xureba",
+    "zede"
+   ],
+   "playerElo": 1509.4,
+   "teamElo": 1342.9,
+   "rating": 1426.1
+  },
+  {
+   "team": "RBLS",
+   "rank": 250,
+   "points": 638.2,
+   "roster": [
+    "Icarus",
+    "NOPEEj",
+    "snapy",
+    "stadodo",
+    "TMKj"
+   ],
+   "playerElo": 1436.3,
+   "teamElo": 1310.6,
+   "rating": 1373.4
+  },
+  {
+   "team": "EHISTO BASE",
+   "rank": 251,
+   "points": 636.1,
+   "roster": [
+    "history",
+    "mlhzin",
+    "nicks",
+    "Noktse",
+    "t9rnay"
+   ],
+   "playerElo": 1604.5,
+   "teamElo": 1182.8,
+   "rating": 1393.7
+  },
+  {
+   "team": "BERG",
+   "rank": 252,
+   "points": 635.7,
+   "roster": [
+    "Askan",
+    "kdaN",
+    "KiMaRR",
+    "nopzy",
+    "Rezst"
+   ],
+   "playerElo": 1227.2,
+   "teamElo": 1125.6,
+   "rating": 1176.4
+  },
+  {
+   "team": "MIBR Academy",
+   "rank": 253,
+   "points": 633.6,
+   "roster": [
+    "brn$",
+    "fl4sh",
+    "Jerr1",
+    "lkz",
+    "stormzyn"
+   ],
+   "playerElo": 1393.8,
+   "teamElo": 1169.2,
+   "rating": 1281.5
+  },
+  {
+   "team": "Fake do Biru",
+   "rank": 254,
+   "points": 629.2,
+   "roster": [
+    "b4rtiN",
+    "detr0ittJ",
+    "hardzao",
+    "pesadelo",
+    "PKL"
+   ],
+   "playerElo": 1567.9,
+   "teamElo": 1372.3,
+   "rating": 1470.1
+  },
+  {
+   "team": "Honvéd",
+   "rank": 255,
+   "points": 627.4,
+   "roster": [
+    "1NSERT2",
+    "esor",
+    "fleav",
+    "iBALLY",
+    "noleN"
+   ],
+   "playerElo": 1337,
+   "teamElo": 1196.1,
+   "rating": 1266.6
+  },
+  {
+   "team": "Endless Journey",
+   "rank": 256,
+   "points": 625.5,
+   "roster": [
+    "Aliot",
+    "deb0",
+    "pavlysha666",
+    "swetsi",
+    "Temny Prince"
+   ],
+   "playerElo": 1759.6,
+   "teamElo": 1415.8,
+   "rating": 1587.7
+  },
+  {
+   "team": "Fortress",
+   "rank": 257,
+   "points": 625.1,
+   "roster": [
+    "As K",
+    "BqreBedre",
+    "Brand",
+    "GrEnNiE",
+    "K1ngShield"
+   ],
+   "playerElo": 1131.4,
+   "teamElo": 996.4,
+   "rating": 1063.9
+  },
+  {
+   "team": "Entropy",
+   "rank": 258,
+   "points": 624.1,
+   "roster": [
+    "dottie",
+    "flaw",
+    "GeGo",
+    "rafftu",
+    "tevsii"
+   ],
+   "playerElo": 1238.1,
+   "teamElo": 1209.6,
+   "rating": 1223.8
+  },
+  {
+   "team": "overTIME",
+   "rank": 259,
+   "points": 623.7,
+   "roster": [
+    "Arielek",
+    "Kizzzi",
+    "m4tthi",
+    "patrikinho"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1018.4,
+   "rating": 1184.2
+  },
+  {
+   "team": "MARKandLARRY",
+   "rank": 260,
+   "points": 619.1,
+   "roster": [
+    "BRACE",
+    "micalis",
+    "Roflko",
+    "sav",
+    "yourwombat"
+   ],
+   "playerElo": 1270.3,
+   "teamElo": 1155,
+   "rating": 1212.7
+  },
+  {
+   "team": "FaZe Up Next",
+   "rank": 261,
+   "points": 616.4,
+   "roster": [
+    "Cher1on",
+    "k0rdy",
+    "klyrO",
+    "rec1se",
+    "yoom"
+   ],
+   "playerElo": 1285.8,
+   "teamElo": 1223.6,
+   "rating": 1254.7
+  },
+  {
+   "team": "ALTAY",
+   "rank": 262,
+   "points": 615.3,
+   "roster": [
+    "ARSPOWER",
+    "Blackout",
+    "kiytsu",
+    "Plain7"
+   ],
+   "playerElo": 1181.2,
+   "teamElo": 990.7,
+   "rating": 1085.9
+  },
+  {
+   "team": "Chinggis Warriors",
+   "rank": 263,
+   "points": 613.5,
+   "roster": [
+    "Aceari",
+    "hasteka",
+    "ROUX",
+    "sk0R",
+    "yAmi"
+   ],
+   "playerElo": 1433.7,
+   "teamElo": 1417.4,
+   "rating": 1425.6
+  },
+  {
+   "team": "BESTIA Academy",
+   "rank": 264,
+   "points": 611.9,
+   "roster": [
+    "agt",
+    "F4QQ",
+    "Jotag3",
+    "Lekzi",
+    "lezy"
+   ],
+   "playerElo": 1397.6,
+   "teamElo": 1145.1,
+   "rating": 1271.4
+  },
+  {
+   "team": "Dripmen",
+   "rank": 265,
+   "points": 610.5,
+   "roster": [
+    "Ariant0",
+    "dobbo",
+    "Frazehh",
+    "Prime",
+    "robiin"
+   ],
+   "playerElo": 1281.6,
+   "teamElo": 1060.9,
+   "rating": 1171.3
+  },
+  {
+   "team": "Club 333",
+   "rank": 266,
+   "points": 609.3,
+   "roster": [
+    "b1",
+    "kobruh",
+    "Marro",
+    "SecretAgent"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1215.6,
+   "rating": 1282.8
+  },
+  {
+   "team": "ALGO",
+   "rank": 267,
+   "points": 608,
+   "roster": [
+    "adeX",
+    "aNdu",
+    "Bambosh",
+    "nukkye",
+    "szejn"
+   ],
+   "playerElo": 1396.1,
+   "teamElo": 1218.1,
+   "rating": 1307.1
+  },
+  {
+   "team": "your end",
+   "rank": 268,
+   "points": 605.1,
+   "roster": [
+    "Cr1a",
+    "ghosT1",
+    "Lcs",
+    "Lukita",
+    "rx"
+   ],
+   "playerElo": 1185.3,
+   "teamElo": 1058.5,
+   "rating": 1121.9
+  },
+  {
+   "team": "NEW VISION",
+   "rank": 269,
+   "points": 602.7,
+   "roster": [
+    "fen2k",
+    "hahanz0",
+    "w0l33n",
+    "wonimo",
+    "x1nk1n"
+   ],
+   "playerElo": 1314.8,
+   "teamElo": 1267.1,
+   "rating": 1290.9
+  },
+  {
+   "team": "antidaun",
+   "rank": 270,
+   "points": 601.9,
+   "roster": [
+    "AdaMmMm",
+    "levantino",
+    "newhope",
+    "Pedrinho2011",
+    "svn"
+   ],
+   "playerElo": 1116.5,
+   "teamElo": 992.1,
+   "rating": 1054.3
+  },
+  {
+   "team": "Legion",
+   "rank": 271,
+   "points": 600.6,
+   "roster": [
+    "Bloody",
+    "BulleT",
+    "hf",
+    "HZI",
+    "SOULM8"
+   ],
+   "playerElo": 1225.2,
+   "teamElo": 1160.6,
+   "rating": 1192.9
+  },
+  {
+   "team": "Lilmix",
+   "rank": 272,
+   "points": 599.7,
+   "roster": [
+    "b0denmaster",
+    "dezt",
+    "Jackinho",
+    "quix",
+    "Wonder"
+   ],
+   "playerElo": 1284.2,
+   "teamElo": 1135.2,
+   "rating": 1209.7
+  },
+  {
+   "team": "WBT",
+   "rank": 273,
+   "points": 599.3,
+   "roster": [
+    "fl1peR",
+    "lyoli",
+    "svemyy",
+    "tired73"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1396.6,
+   "rating": 1373.3
+  },
+  {
+   "team": "DETONATE",
+   "rank": 274,
+   "points": 595.4,
+   "roster": [
+    "carN",
+    "chante",
+    "Feral",
+    "Maxuel",
+    "tatm"
+   ],
+   "playerElo": 1271.1,
+   "teamElo": 1117.5,
+   "rating": 1194.3
+  },
+  {
+   "team": "Raccoons",
+   "rank": 275,
+   "points": 594.9,
+   "roster": [
+    "CYPHER",
+    "Ex3rcice",
+    "hades",
+    "nexa",
+    "yxngstxr"
+   ],
+   "playerElo": 1579.3,
+   "teamElo": 1162.1,
+   "rating": 1370.7
+  },
+  {
+   "team": "BRUTE",
+   "rank": 276,
+   "points": 594.8,
+   "roster": [
+    "hfah",
+    "KAD1M",
+    "majky",
+    "nbqq",
+    "realzen"
+   ],
+   "playerElo": 1569.9,
+   "teamElo": 1375,
+   "rating": 1472.4
+  },
+  {
+   "team": "XDM",
+   "rank": 277,
+   "points": 594.2,
+   "roster": [
+    "darkk",
+    "Kungao",
+    "r1verLaKe",
+    "rubeN",
+    "Shad0w"
+   ],
+   "playerElo": 1240.7,
+   "teamElo": 988.6,
+   "rating": 1114.7
+  },
+  {
+   "team": "OLDBOYS PL",
+   "rank": 278,
+   "points": 593,
+   "roster": [
+    "Goofy",
+    "MICHU",
+    "rallen",
+    "ToM223",
+    "tudsoN"
+   ],
+   "playerElo": 1390.7,
+   "teamElo": 1308,
+   "rating": 1349.3
+  },
+  {
+   "team": "The KnockoutX",
+   "rank": 279,
+   "points": 592.7,
+   "roster": [
+    "hoshino",
+    "KLRoxy",
+    "reason",
+    "Yuxz",
+    "z1ayr"
+   ],
+   "playerElo": 1359.6,
+   "teamElo": 1243.6,
+   "rating": 1301.6
+  },
+  {
+   "team": "LFO 8",
+   "rank": 280,
+   "points": 592.3,
+   "roster": [
+    "c4put",
+    "junn",
+    "Mingovi",
+    "Supers",
+    "Zoot"
+   ],
+   "playerElo": 1228.7,
+   "teamElo": 1204.6,
+   "rating": 1216.7
+  },
+  {
+   "team": "DEPO",
+   "rank": 281,
+   "points": 591.2,
+   "roster": [
+    "dako",
+    "sh1seido",
+    "shoxs",
+    "w1nt3r",
+    "wetfy"
+   ],
+   "playerElo": 1499.7,
+   "teamElo": 1265,
+   "rating": 1382.3
+  },
+  {
+   "team": "B8 Academy",
+   "rank": 282,
+   "points": 590.5,
+   "roster": [
+    "k1n",
+    "r0se",
+    "segukawa",
+    "sherman"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1075.7,
+   "rating": 1212.8
+  },
+  {
+   "team": "Wanted Goons",
+   "rank": 283,
+   "points": 589.7,
+   "roster": [
+    "febreeze",
+    "hibui",
+    "Johan",
+    "killerPandas"
+   ],
+   "playerElo": 1107.7,
+   "teamElo": 1073.1,
+   "rating": 1090.4
+  },
+  {
+   "team": "XI",
+   "rank": 284,
+   "points": 588.6,
+   "roster": [
+    "Bakorino",
+    "Egelund",
+    "emili0",
+    "ETYYY",
+    "Jiace"
+   ],
+   "playerElo": 1199.1,
+   "teamElo": 1080.5,
+   "rating": 1139.8
+  },
+  {
+   "team": "Xcity",
+   "rank": 285,
+   "points": 588.4,
+   "roster": [
+    "ATLAS",
+    "gag",
+    "mda",
+    "qu1ck",
+    "tuzon"
+   ],
+   "playerElo": 1361.6,
+   "teamElo": 1200.9,
+   "rating": 1281.3
+  },
+  {
+   "team": "Banger Gang",
+   "rank": 286,
+   "points": 586.5,
+   "roster": [
+    "duggy",
+    "hatex",
+    "licaNy",
+    "Rip",
+    "Viresse"
+   ],
+   "playerElo": 1420.3,
+   "teamElo": 1346.9,
+   "rating": 1383.6
+  },
+  {
+   "team": "los kogutos",
+   "rank": 287,
+   "points": 585.1,
+   "roster": [
+    "maaryy",
+    "Showk",
+    "yvro"
+   ],
+   "playerElo": 1323.1,
+   "teamElo": 1255.8,
+   "rating": 1289.4
+  },
+  {
+   "team": "train launcher",
+   "rank": 288,
+   "points": 584.2,
+   "roster": [
+    "bsover",
+    "Leon1das",
+    "Majkn",
+    "Siz",
+    "timothybtw"
+   ],
+   "playerElo": 1274.9,
+   "teamElo": 1034.4,
+   "rating": 1154.6
+  },
+  {
+   "team": "LFO 7",
+   "rank": 289,
+   "points": 582,
+   "roster": [
+    "neiter",
+    "s1an",
+    "SUNsET",
+    "w1deboy",
+    "wast3d"
+   ],
+   "playerElo": 1270.8,
+   "teamElo": 1144.9,
+   "rating": 1207.8
+  },
+  {
+   "team": "ex-Arcade",
+   "rank": 290,
+   "points": 577.4,
+   "roster": [
+    "74LOR",
+    "Kras",
+    "Mechanical",
+    "N1ghtraid"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1208.2,
+   "rating": 1279.1
+  },
+  {
+   "team": "Haunted House",
+   "rank": 291,
+   "points": 575,
+   "roster": [
+    "fr0k",
+    "icyvl0ne",
+    "malinov",
+    "SasukeQO",
+    "Schwarzkopf"
+   ],
+   "playerElo": 1361,
+   "teamElo": 1179.7,
+   "rating": 1270.3
+  },
+  {
+   "team": "JOGA DE TERNO",
+   "rank": 292,
+   "points": 573.7,
+   "roster": [
+    "ALENNNCAR",
+    "khowy",
+    "ntx",
+    "Tineu",
+    "vzn"
+   ],
+   "playerElo": 1236.4,
+   "teamElo": 1126.4,
+   "rating": 1181.4
+  },
+  {
+   "team": "eSuba",
+   "rank": 293,
+   "points": 573.7,
+   "roster": [
+    "Crazyy",
+    "Frigo",
+    "Rentlax",
+    "Shark",
+    "v4NO"
+   ],
+   "playerElo": 1170.8,
+   "teamElo": 992.5,
+   "rating": 1081.7
+  },
+  {
+   "team": "Invicta",
+   "rank": 294,
+   "points": 573.6,
+   "roster": [
+    "artie",
+    "Griller",
+    "SinK"
+   ],
+   "playerElo": 1350,
+   "teamElo": 941.7,
+   "rating": 1145.8
+  },
+  {
+   "team": "eternal premium",
+   "rank": 295,
+   "points": 571.2,
+   "roster": [
+    "dazzy",
+    "Innerpeace",
+    "P1kan0",
+    "saizius",
+    "skept1K"
+   ],
+   "playerElo": 1296.5,
+   "teamElo": 1185.7,
+   "rating": 1241.1
+  },
+  {
+   "team": "SHISHKA",
+   "rank": 296,
+   "points": 570.5,
+   "roster": [
+    "danistzz",
+    "Krad",
+    "Norwi",
+    "shalfey",
+    "yiksrezo"
+   ],
+   "playerElo": 1558.4,
+   "teamElo": 1260.7,
+   "rating": 1409.5
+  },
+  {
+   "team": "Next Up",
+   "rank": 297,
+   "points": 570.3,
+   "roster": [
+    "DaciaBlue3",
+    "kickdown",
+    "Levi 3R",
+    "Lumanare",
+    "Zaha"
+   ],
+   "playerElo": 1228.8,
+   "teamElo": 1083.2,
+   "rating": 1156
+  },
+  {
+   "team": "Festina Lente",
+   "rank": 298,
+   "points": 570.2,
+   "roster": [
+    "FRIZZY",
+    "Fruitcupx",
+    "gamble",
+    "Maxuel"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1017.2,
+   "rating": 1183.6
+  },
+  {
+   "team": "BIG Academy",
+   "rank": 299,
+   "points": 567.9,
+   "roster": [
+    "aZe",
+    "doni",
+    "Hrdina",
+    "prosus",
+    "w1dow"
+   ],
+   "playerElo": 1392.3,
+   "teamElo": 1182,
+   "rating": 1287.2
+  },
+  {
+   "team": "Misa",
+   "rank": 300,
+   "points": 566.7,
+   "roster": [
+    "Ckanic",
+    "EMSTAR",
+    "Mertowsk1",
+    "souv",
+    "Zuedsta"
+   ],
+   "playerElo": 1404.1,
+   "teamElo": 1245.7,
+   "rating": 1324.9
+  },
+  {
+   "team": "Revise",
+   "rank": 301,
+   "points": 566,
+   "roster": [
+    "kanode",
+    "nikson",
+    "s1ssi",
+    "SuNFiX",
+    "WaSdyy"
+   ],
+   "playerElo": 1114.7,
+   "teamElo": 963.6,
+   "rating": 1039.1
+  },
+  {
+   "team": "paiN Academy",
+   "rank": 302,
+   "points": 565.6,
+   "roster": [
+    "Misfit",
+    "Rkzinho",
+    "shazn",
+    "Tatu",
+    "tsug"
+   ],
+   "playerElo": 1246.6,
+   "teamElo": 1122.1,
+   "rating": 1184.3
+  },
+  {
+   "team": "Olympus",
+   "rank": 303,
+   "points": 565.4,
+   "roster": [
+    "awayy",
+    "Bizarre666",
+    "k6rdon",
+    "relan",
+    "Sanzh1k33"
+   ],
+   "playerElo": 1377.1,
+   "teamElo": 1245.9,
+   "rating": 1311.5
+  },
+  {
+   "team": "Y27",
+   "rank": 304,
+   "points": 565.4,
+   "roster": [
+    "Aliot",
+    "desway",
+    "larlo",
+    "mero",
+    "seberya"
+   ],
+   "playerElo": 1376,
+   "teamElo": 1153.1,
+   "rating": 1264.5
+  },
+  {
+   "team": "KODEX",
+   "rank": 305,
+   "points": 563.8,
+   "roster": [
+    "celery",
+    "dopplahs",
+    "JSP",
+    "kenny"
+   ],
+   "playerElo": 1185.2,
+   "teamElo": 1067.6,
+   "rating": 1126.4
+  },
+  {
+   "team": "LOS NINOS",
+   "rank": 306,
+   "points": 562.9,
+   "roster": [
+    "aNgelo",
+    "PremiuM",
+    "protado",
+    "Reix",
+    "space"
+   ],
+   "playerElo": 1365.3,
+   "teamElo": 1237.6,
+   "rating": 1301.5
+  },
+  {
+   "team": "LFO 9",
+   "rank": 307,
+   "points": 561.6,
+   "roster": [
+    "AumMaloDy2K",
+    "h4sman",
+    "Kntz",
+    "MAIROLLS",
+    "Niffy"
+   ],
+   "playerElo": 1507.2,
+   "teamElo": 1387.1,
+   "rating": 1447.1
+  },
+  {
+   "team": "MTX",
+   "rank": 308,
+   "points": 561.5,
+   "roster": [
+    "EgorMercedes",
+    "frakenzor",
+    "md262",
+    "sen1ar",
+    "yab0ku"
+   ],
+   "playerElo": 1097.9,
+   "teamElo": 988.7,
+   "rating": 1043.3
+  },
+  {
+   "team": "TrafficPills",
+   "rank": 309,
+   "points": 557.3,
+   "roster": [
+    "F1n3tw",
+    "GREATEST",
+    "KENHY",
+    "Minor",
+    "MoWeL"
+   ],
+   "playerElo": 1281,
+   "teamElo": 1148.9,
+   "rating": 1215
+  },
+  {
+   "team": "MEIA NOITE",
+   "rank": 310,
+   "points": 555.8,
+   "roster": [
+    "abr",
+    "BK1",
+    "Bruninho",
+    "bsd",
+    "nyezin"
+   ],
+   "playerElo": 1282.4,
+   "teamElo": 1187,
+   "rating": 1234.7
+  },
+  {
+   "team": "FAFO",
+   "rank": 311,
+   "points": 548,
+   "roster": [
+    "nibito",
+    "whitezins",
+    "ynrii"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1082.7,
+   "rating": 1216.4
+  },
+  {
+   "team": "BORRACHEIROS",
+   "rank": 312,
+   "points": 546.5,
+   "roster": [
+    "Lacerda",
+    "neozix",
+    "nolkz",
+    "rainny",
+    "zock9"
+   ],
+   "playerElo": 1469.6,
+   "teamElo": 1326.7,
+   "rating": 1398.1
+  },
+  {
+   "team": "Bebop",
+   "rank": 313,
+   "points": 545.1,
+   "roster": [
+    "danistzz",
+    "faydett",
+    "iDISBALANCE",
+    "lov1kus",
+    "Norwi"
+   ],
+   "playerElo": 1454.2,
+   "teamElo": 1251.8,
+   "rating": 1353
+  },
+  {
+   "team": "BGNS Orange",
+   "rank": 314,
+   "points": 543.5,
+   "roster": [
+    "ElephanT",
+    "Muzoona",
+    "Prodigy"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1074.8,
+   "rating": 1212.4
+  },
+  {
+   "team": "Mai Tai",
+   "rank": 315,
+   "points": 540.6,
+   "roster": [
+    "chudy",
+    "darchevile",
+    "Nami",
+    "sEIS",
+    "yvro"
+   ],
+   "playerElo": 1223.1,
+   "teamElo": 1148.5,
+   "rating": 1185.8
+  },
+  {
+   "team": "Beyond Limits",
+   "rank": 316,
+   "points": 534.7,
+   "roster": [
+    "Beastman",
+    "denz",
+    "doltn",
+    "flixxy",
+    "Pr0mise"
+   ],
+   "playerElo": 1198.5,
+   "teamElo": 1064.7,
+   "rating": 1131.6
+  },
+  {
+   "team": "ZOTIX",
+   "rank": 317,
+   "points": 531.8,
+   "roster": [
+    "byr9",
+    "certa1n",
+    "EsD",
+    "flee",
+    "shen"
+   ],
+   "playerElo": 1365.6,
+   "teamElo": 1209.2,
+   "rating": 1287.4
+  },
+  {
+   "team": "the ONE",
+   "rank": 318,
+   "points": 530.2,
+   "roster": [
+    "dobo",
+    "FELSADIA",
+    "grizzly",
+    "Kamui",
+    "Wexde"
+   ],
+   "playerElo": 1262.4,
+   "teamElo": 1066.9,
+   "rating": 1164.6
+  },
+  {
+   "team": "BAKS",
+   "rank": 319,
+   "points": 525.1,
+   "roster": [
+    "k9ppy",
+    "Sa1nTy",
+    "turbo",
+    "whisper",
+    "xdENiSZERA"
+   ],
+   "playerElo": 1473.8,
+   "teamElo": 1365.4,
+   "rating": 1419.6
+  },
+  {
+   "team": "GamersLab",
+   "rank": 320,
+   "points": 523.8,
+   "roster": [
+    "LEFI",
+    "MAXX",
+    "rayqu4za",
+    "Tusi",
+    "wap0"
+   ],
+   "playerElo": 1171.4,
+   "teamElo": 1078.3,
+   "rating": 1124.9
+  },
+  {
+   "team": "illwill",
+   "rank": 321,
+   "points": 522.8,
+   "roster": [
+    "7Kick",
+    "hAdji",
+    "Maden",
+    "shalfey",
+    "VLDN"
+   ],
+   "playerElo": 1506.1,
+   "teamElo": 1405.9,
+   "rating": 1456
+  },
+  {
+   "team": "Elusive",
+   "rank": 322,
+   "points": 522.7,
+   "roster": [
+    "Austin",
+    "FRIZZY",
+    "Jonji"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1156.4,
+   "rating": 1253.2
+  },
+  {
+   "team": "madlikewizards",
+   "rank": 323,
+   "points": 521.5,
+   "roster": [
+    "asap",
+    "DOGMANtheBOSS",
+    "JD"
+   ],
+   "playerElo": 1257.1,
+   "teamElo": 1203.8,
+   "rating": 1230.4
+  },
+  {
+   "team": "aAa",
+   "rank": 324,
+   "points": 518.5,
+   "roster": [
+    "AsI0K",
+    "Rain",
+    "Saax",
+    "SLIE9000",
+    "Tarkky"
+   ],
+   "playerElo": 1319.9,
+   "teamElo": 1181.6,
+   "rating": 1250.8
+  },
+  {
+   "team": "ROUNDS",
+   "rank": 325,
+   "points": 518.1,
+   "roster": [
+    "Kollo",
+    "Lapa",
+    "Monoxx",
+    "Tumppis",
+    "ykis"
+   ],
+   "playerElo": 1178.7,
+   "teamElo": 1096.4,
+   "rating": 1137.5
+  },
+  {
+   "team": "Tricksters",
+   "rank": 326,
+   "points": 516.4,
+   "roster": [
+    "halfjix",
+    "iRV1NG",
+    "Rodos1k"
+   ],
+   "playerElo": 1379.6,
+   "teamElo": 1184.4,
+   "rating": 1282
+  },
+  {
+   "team": "Mai Tai",
+   "rank": 327,
+   "points": 515.9,
+   "roster": [
+    "aimy",
+    "chudy",
+    "Melavi",
+    "tomiko"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1148.5,
+   "rating": 1249.3
+  },
+  {
+   "team": "HAVENs",
+   "rank": 328,
+   "points": 514.2,
+   "roster": [
+    "Brens",
+    "FABEN",
+    "Pleb0rs",
+    "whitezins"
+   ],
+   "playerElo": 1227.3,
+   "teamElo": 967.3,
+   "rating": 1097.3
+  },
+  {
+   "team": "Martians",
+   "rank": 329,
+   "points": 512.3,
+   "roster": [
+    "bpg",
+    "Dexter",
+    "fhz",
+    "ght",
+    "pazini"
+   ],
+   "playerElo": 1311.3,
+   "teamElo": 1152.7,
+   "rating": 1232
+  },
+  {
+   "team": "PATSANVISION",
+   "rank": 330,
+   "points": 510,
+   "roster": [
+    "Aisu",
+    "krc",
+    "LAME",
+    "Sange",
+    "ZinGY"
+   ],
+   "playerElo": 1364.6,
+   "teamElo": 1292.2,
+   "rating": 1328.4
+  },
+  {
+   "team": "Wingman",
+   "rank": 331,
+   "points": 506.4,
+   "roster": [
+    "la3euka",
+    "Minor",
+    "MoWeL",
+    "xnkka",
+    "Z1W0W"
+   ],
+   "playerElo": 1281.5,
+   "teamElo": 1122.2,
+   "rating": 1201.9
+  },
+  {
+   "team": "HEROIC Academy",
+   "rank": 332,
+   "points": 504.5,
+   "roster": [
+    "HOLY",
+    "Hrdina",
+    "Muciek",
+    "St0m4k",
+    "Yoghi"
+   ],
+   "playerElo": 1435.1,
+   "teamElo": 1170.2,
+   "rating": 1302.7
+  },
+  {
+   "team": "TTG",
+   "rank": 333,
+   "points": 504.5,
+   "roster": [
+    "Dis1",
+    "f1R",
+    "ka1do",
+    "MaLLiC",
+    "web sun"
+   ],
+   "playerElo": 1260.5,
+   "teamElo": 1236.8,
+   "rating": 1248.7
+  },
+  {
+   "team": "BIG Academy",
+   "rank": 334,
+   "points": 504,
+   "roster": [
+    "doni",
+    "JBOEN",
+    "prosus",
+    "w1dow"
+   ],
+   "playerElo": 1381.4,
+   "teamElo": 1182,
+   "rating": 1281.7
+  },
+  {
+   "team": "Hashiras",
+   "rank": 335,
+   "points": 501.8,
+   "roster": [
+    "birdfromsky",
+    "Burmylov",
+    "c0llins",
+    "JACKZ",
+    "Queenix"
+   ],
+   "playerElo": 1385.4,
+   "teamElo": 1270,
+   "rating": 1327.7
+  },
+  {
+   "team": "Aurora Young Blud",
+   "rank": 336,
+   "points": 499.5,
+   "roster": [
+    "k1nco",
+    "kurosse",
+    "meetyoxanaji",
+    "r1pa4",
+    "redzed"
+   ],
+   "playerElo": 1259.8,
+   "teamElo": 1280.4,
+   "rating": 1270.1
+  },
+  {
+   "team": "F5",
+   "rank": 337,
+   "points": 499.2,
+   "roster": [
+    "atyla",
+    "flacko",
+    "Michael Weki"
+   ],
+   "playerElo": 1310.3,
+   "teamElo": 1157.1,
+   "rating": 1233.7
+  },
+  {
+   "team": "WXM",
+   "rank": 338,
+   "points": 499.2,
+   "roster": [
+    "1romma",
+    "Kinatie",
+    "outccc"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1081.4,
+   "rating": 1215.7
+  },
+  {
+   "team": "Reign Above",
+   "rank": 339,
+   "points": 498,
+   "roster": [
+    "AEROj",
+    "cobalt",
+    "dAVE",
+    "louie",
+    "SeRCEra"
+   ],
+   "playerElo": 1395.5,
+   "teamElo": 1195.6,
+   "rating": 1295.5
+  },
+  {
+   "team": "A Great Chaos",
+   "rank": 340,
+   "points": 497.2,
+   "roster": [
+    "7EMPORARY",
+    "Pleb0rs",
+    "seilysh",
+    "whitezins",
+    "ynrii"
+   ],
+   "playerElo": 1251.1,
+   "teamElo": 1270.9,
+   "rating": 1261
+  },
+  {
+   "team": "Omen",
+   "rank": 341,
+   "points": 497,
+   "roster": [
+    "cbass",
+    "fArt",
+    "z0mb1e"
+   ],
+   "playerElo": 1301.2,
+   "teamElo": 1190.4,
+   "rating": 1245.8
+  },
+  {
+   "team": "Entropy",
+   "rank": 342,
+   "points": 492.9,
+   "roster": [
+    "dottie",
+    "flaw",
+    "GeGo",
+    "Mikanix",
+    "tevsii"
+   ],
+   "playerElo": 1259.9,
+   "teamElo": 1209.6,
+   "rating": 1234.7
+  },
+  {
+   "team": "Fruju",
+   "rank": 343,
+   "points": 491.1,
+   "roster": [
+    "camille",
+    "Harbor",
+    "Kezza",
+    "vanillaicey"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1052.1,
+   "rating": 1201.1
+  },
+  {
+   "team": "Hacha",
+   "rank": 344,
+   "points": 487.8,
+   "roster": [
+    "BUSAN",
+    "Lucasye",
+    "superex",
+    "toto"
+   ],
+   "playerElo": 1286.1,
+   "teamElo": 1212,
+   "rating": 1249
+  },
+  {
+   "team": "SNITKO",
+   "rank": 345,
+   "points": 486.9,
+   "roster": [
+    "decaun",
+    "defleep",
+    "f0rtuna",
+    "petroWUR",
+    "sickaf"
+   ],
+   "playerElo": 1269.9,
+   "teamElo": 1074,
+   "rating": 1171.9
+  },
+  {
+   "team": "MOUZ NXT",
+   "rank": 346,
+   "points": 481.7,
+   "roster": [
+    "AiyvaN",
+    "ay0k",
+    "Flierax",
+    "Nikodeon",
+    "opdust"
+   ],
+   "playerElo": 1512,
+   "teamElo": 1248.1,
+   "rating": 1380
+  },
+  {
+   "team": "SemperFi",
+   "rank": 347,
+   "points": 478.9,
+   "roster": [
+    "hazr",
+    "keen",
+    "SaVage",
+    "shadiy",
+    "sliimey"
+   ],
+   "playerElo": 1629.9,
+   "teamElo": 1505.9,
+   "rating": 1567.9
+  },
+  {
+   "team": "Subtop De France",
+   "rank": 348,
+   "points": 467.6,
+   "roster": [
+    "Razzmo",
+    "Revol",
+    "sanjoCRAKITO",
+    "Supr3me",
+    "XiMaa"
+   ],
+   "playerElo": 1058,
+   "teamElo": 933.2,
+   "rating": 995.6
+  },
+  {
+   "team": "New Legends",
+   "rank": 349,
+   "points": 465,
+   "roster": [
+    "AGB",
+    "Electrician",
+    "frog",
+    "TheJelly",
+    "tmk"
+   ],
+   "playerElo": 1098.1,
+   "teamElo": 928.2,
+   "rating": 1013.1
+  },
+  {
+   "team": "FAVBET",
+   "rank": 350,
+   "points": 464.9,
+   "roster": [
+    "bondik",
+    "j3kie",
+    "Marix",
+    "s4ltovsk1yy",
+    "Smash"
+   ],
+   "playerElo": 1539.8,
+   "teamElo": 1372.5,
+   "rating": 1456.2
+  },
+  {
+   "team": "WAZABI",
+   "rank": 351,
+   "points": 464.3,
+   "roster": [
+    "BacH",
+    "BangBang",
+    "Laykinn",
+    "m0vski"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1013.4,
+   "rating": 1181.7
+  },
+  {
+   "team": "EAC EXTRA",
+   "rank": 352,
+   "points": 463.7,
+   "roster": [
+    "ETYYY",
+    "Fallis",
+    "GA1De",
+    "stesso",
+    "Viggo"
+   ],
+   "playerElo": 1230.9,
+   "teamElo": 1186.5,
+   "rating": 1208.7
+  },
+  {
+   "team": "OlyBet",
+   "rank": 353,
+   "points": 462.2,
+   "roster": [
+    "cgk",
+    "ChipaaN",
+    "Frip",
+    "hexoq",
+    "imp"
+   ],
+   "playerElo": 1168.4,
+   "teamElo": 1104.2,
+   "rating": 1136.3
+  },
+  {
+   "team": "DAMAJUANA",
+   "rank": 354,
+   "points": 462.1,
+   "roster": [
+    "Dunn",
+    "gon",
+    "leo",
+    "nikito",
+    "R4N"
+   ],
+   "playerElo": 1188,
+   "teamElo": 968.6,
+   "rating": 1078.3
+  },
+  {
+   "team": "GUARA",
+   "rank": 355,
+   "points": 461.6,
+   "roster": [
+    "fnbJESUS",
+    "Longo",
+    "neskk",
+    "paqueta",
+    "Tineu"
+   ],
+   "playerElo": 989.1,
+   "teamElo": 1000.9,
+   "rating": 995
+  },
+  {
+   "team": "bLight blue",
+   "rank": 356,
+   "points": 455.9,
+   "roster": [
+    "clyd1e",
+    "Derek",
+    "Di1ka",
+    "ImpressioN",
+    "w1nt3r"
+   ],
+   "playerElo": 1249.9,
+   "teamElo": 1126.4,
+   "rating": 1188.2
+  },
+  {
+   "team": "Zetta",
+   "rank": 357,
+   "points": 451.2,
+   "roster": [
+    "Antuanette",
+    "BabyRage",
+    "Notjuanjo",
+    "Slayerhz",
+    "zockie"
+   ],
+   "playerElo": 1112.3,
+   "teamElo": 976.9,
+   "rating": 1044.6
+  },
+  {
+   "team": "Unreal Nightmare",
+   "rank": 358,
+   "points": 447.6,
+   "roster": [
+    "brawckzz",
+    "j3nni",
+    "Roo",
+    "Sharpie"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1074.7,
+   "rating": 1212.3
+  },
+  {
+   "team": "Coalesce",
+   "rank": 359,
+   "points": 438.6,
+   "roster": [
+    "Flicky",
+    "onder",
+    "sen1ar"
+   ],
+   "playerElo": 1249.2,
+   "teamElo": 995,
+   "rating": 1122.1
+  },
+  {
+   "team": "Trainwrecks",
+   "rank": 360,
+   "points": 438.1,
+   "roster": [
+    "AhMa",
+    "Hattivatti",
+    "LapaSSS",
+    "melty"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1117.1,
+   "rating": 1233.6
+  },
+  {
+   "team": "JUMBO",
+   "rank": 361,
+   "points": 434.8,
+   "roster": [
+    "DeDe",
+    "kinyx",
+    "str0ngl"
+   ],
+   "playerElo": 1255.8,
+   "teamElo": 1084.6,
+   "rating": 1170.2
+  },
+  {
+   "team": "Sementes do Mal",
+   "rank": 362,
+   "points": 430.6,
+   "roster": [
+    "Aker",
+    "Kaiserzy",
+    "Mrd",
+    "RaybamGod",
+    "terran"
+   ],
+   "playerElo": 1086.9,
+   "teamElo": 898.6,
+   "rating": 992.8
+  },
+  {
+   "team": "Spirit HU",
+   "rank": 363,
+   "points": 427.8,
+   "roster": [
+    "flasi",
+    "makszi",
+    "NONS3NS",
+    "strong3r",
+    "texmy"
+   ],
+   "playerElo": 1272.9,
+   "teamElo": 1163.2,
+   "rating": 1218.1
+  },
+  {
+   "team": "flacons",
+   "rank": 364,
+   "points": 414.9,
+   "roster": [
+    "4idi1k",
+    "caynar",
+    "wilcyy"
+   ],
+   "playerElo": 1326.5,
+   "teamElo": 1130.6,
+   "rating": 1228.6
+  },
+  {
+   "team": "6666",
+   "rank": 365,
+   "points": 411.8,
+   "roster": [
+    "auth0ri",
+    "m4d4ra",
+    "rickangel",
+    "skcH"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1167.3,
+   "rating": 1258.7
+  },
+  {
+   "team": "Aimhaus",
+   "rank": 366,
+   "points": 411,
+   "roster": [
+    "flairr",
+    "silrak",
+    "Yamero"
+   ],
+   "playerElo": 1426,
+   "teamElo": 1094.7,
+   "rating": 1260.4
+  },
+  {
+   "team": "Mansão Maromba",
+   "rank": 367,
+   "points": 401,
+   "roster": [
+    "extazzy",
+    "fraga",
+    "guizo",
+    "neskk",
+    "shrr"
+   ],
+   "playerElo": 1011.4,
+   "teamElo": 902.4,
+   "rating": 956.9
+  },
+  {
+   "team": "R2",
+   "rank": 368,
+   "points": 400.7,
+   "roster": [
+    "ABM",
+    "fakzwall",
+    "maaxg1",
+    "Rivo",
+    "tutehen"
+   ],
+   "playerElo": 1281.2,
+   "teamElo": 1142.3,
+   "rating": 1211.7
+  },
+  {
+   "team": "Red Feet",
+   "rank": 369,
+   "points": 399.6,
+   "roster": [
+    "coxa",
+    "GdA",
+    "palenscki",
+    "terran"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1039.6,
+   "rating": 1194.8
+  },
+  {
+   "team": "Dark Moon",
+   "rank": 370,
+   "points": 398.5,
+   "roster": [
+    "d3j4vy",
+    "keiyon",
+    "Maison",
+    "ri0dayungog"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1105,
+   "rating": 1227.5
+  },
+  {
+   "team": "Julie&Cie",
+   "rank": 371,
+   "points": 393,
+   "roster": [
+    "amanek",
+    "Empera",
+    "Joker",
+    "KIRADODO",
+    "Monkey D Julie"
+   ],
+   "playerElo": 1079.8,
+   "teamElo": 1057.1,
+   "rating": 1068.5
+  },
+  {
+   "team": "Banda Chuya",
+   "rank": 372,
+   "points": 391.1,
+   "roster": [
+    "ezox",
+    "manio",
+    "Showk",
+    "wazak"
+   ],
+   "playerElo": 1350,
+   "teamElo": 1182.3,
+   "rating": 1266.1
+  },
+  {
+   "team": "BOJONG",
+   "rank": 373,
+   "points": 384.6,
+   "roster": [
+    "ArtwOo",
+    "BlNGB0NG",
+    "jkzin",
+    "stunt",
+    "Villeboe"
+   ],
+   "playerElo": 1077.2,
+   "teamElo": 916.3,
+   "rating": 996.8
+  },
+  {
+   "team": "ex-KRÜ",
+   "rank": 374,
+   "points": 382.1,
+   "roster": [
+    "1962",
+    "ABM",
+    "guidimon",
+    "laser",
+    "reversive"
+   ],
+   "playerElo": 1331.1,
+   "teamElo": 1052.5,
+   "rating": 1191.8
+  },
+  {
+   "team": "Vasco",
+   "rank": 375,
+   "points": 369.5,
+   "roster": [
+    "mawth",
+    "n1cks",
+    "prt",
+    "tatazin",
+    "trindade"
+   ],
+   "playerElo": 1177.6,
+   "teamElo": 1008.2,
+   "rating": 1092.9
+  },
+  {
+   "team": "EXODIA",
+   "rank": 376,
+   "points": 355.6,
+   "roster": [
+    "otEB",
+    "points",
+    "spamzzy",
+    "TORITO",
+    "vanilla"
+   ],
+   "playerElo": 986.3,
+   "teamElo": 788.6,
+   "rating": 887.5
+  }
+ ]
+}

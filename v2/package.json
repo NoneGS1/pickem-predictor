@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "event:build": "tsx scripts/build-event.ts"
+    "event:build": "tsx scripts/build-event.ts",
+    "build:artifact": "node scripts/build-artifact.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.1",

@@ -3,3 +3,4 @@ dist/
 .cache/
 data/matches.json
 data/vrs.json
+dist-artifact/

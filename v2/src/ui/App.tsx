@@ -51,11 +51,19 @@ function useSim(req: Omit<SimRequest, "id">) {
   const [busy, setBusy] = useState(false);
   const worker = useRef<Worker | null>(null);
   const seq = useRef(0);
+  const lastReq = useRef(req);
+  lastReq.current = req;
   useEffect(() => {
     try {
       worker.current = new Worker(new URL("./sim.worker.ts", import.meta.url), { type: "module" });
       worker.current.onmessage = (e: MessageEvent<SimResponse>) => {
         if (e.data.id === seq.current) { setResp(e.data); setBusy(false); }
+      };
+      worker.current.onerror = () => {
+        // Worker blocked or failed to load: compute on the main thread instead.
+        worker.current?.terminate(); worker.current = null;
+        const id = seq.current; const r = compute({ ...lastReq.current, id });
+        if (id === seq.current) { setResp(r); setBusy(false); }
       };
     } catch { worker.current = null; }
     return () => worker.current?.terminate();
@@ -377,12 +385,20 @@ function Overview({ ev, resp, st, setSt }: { ev: EventConfig; resp: SimResponse 
 function ModelView({ st, setSt }: { st: Saved; setSt: React.Dispatch<React.SetStateAction<Saved>> }) {
   const bt = EV.meta.backtest;
   const fileRef = useRef<HTMLInputElement>(null);
-  const exportJson = () => {
-    const blob = new Blob([JSON.stringify({ real: st.real }, null, 1)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "singapore-2026-results.json"; a.click();
+  const [msg, setMsg] = useState("");
+  const [armed, setArmed] = useState(false);
+  const [paste, setPaste] = useState("");
+  const resultsText = JSON.stringify({ real: st.real });
+  const copyJson = async () => {
+    try { await navigator.clipboard.writeText(resultsText); setMsg("Results copied. Paste them into another browser to carry them over."); }
+    catch { setPaste(resultsText); setMsg("Copy blocked here. Select the text below and copy it yourself."); }
   };
-  const importJson = async (f: File) => {
-    try { const d = JSON.parse(await f.text()); if (d.real) setSt(p => ({ ...p, real: { ...emptyResults(), ...d.real } })); } catch { alert("Not a results file"); }
+  const importText = (text: string) => {
+    try {
+      const d = JSON.parse(text);
+      if (!d.real) throw new Error();
+      setSt(p => ({ ...p, real: { ...emptyResults(), ...d.real } })); setMsg("Results imported."); setPaste("");
+    } catch { setMsg("That isn't a results export. Use the text from Copy results."); }
   };
   return (
     <section className="cols">
@@ -409,11 +425,18 @@ function ModelView({ st, setSt }: { st: Saved; setSt: React.Dispatch<React.SetSt
           <input type="range" min={0} max={80} step={5} value={st.sigma} onChange={e => setSt(p => ({ ...p, sigma: Number(e.target.value) }))} /></label>
         <div className="btns">
           <button className="btn ghost" onClick={() => setSt(p => ({ ...p, whatIf: emptyResults() }))}>Clear what-ifs</button>
-          <button className="btn ghost" onClick={exportJson}>Export results</button>
-          <button className="btn ghost" onClick={() => fileRef.current?.click()}>Import results</button>
-          <input ref={fileRef} type="file" accept="application/json" hidden onChange={e => e.target.files?.[0] && importJson(e.target.files[0])} />
-          <button className="btn danger" onClick={() => { if (confirm("Clear all results, what-ifs, locks and adjustments?")) setSt(fresh()); }}>Reset everything</button>
+          <button className="btn ghost" onClick={copyJson}>Copy results</button>
+          <button className="btn ghost" onClick={() => fileRef.current?.click()}>Import from file</button>
+          <input ref={fileRef} id="import-file" type="file" accept="application/json" hidden onChange={async e => { const f = e.target.files?.[0]; if (f) importText(await f.text()); }} />
+          {armed
+            ? <><button className="btn danger" onClick={() => { setSt(fresh()); setArmed(false); setMsg("Everything cleared."); }}>Yes, clear everything</button>
+                <button className="btn ghost" onClick={() => setArmed(false)}>Cancel</button></>
+            : <button className="btn danger" onClick={() => setArmed(true)}>Reset everything</button>}
         </div>
+        <label className="field" htmlFor="paste-results">Paste results to import
+          <textarea id="paste-results" rows={3} value={paste} onChange={e => setPaste(e.target.value)} placeholder='{"real": …}' /></label>
+        {paste && <button className="btn ghost" onClick={() => importText(paste)}>Import pasted results</button>}
+        {msg && <p className="small" role="status">{msg}</p>}
         <h3>Sources</h3>
         <ul className="small muted">{EV.meta.sources.map(s => <li key={s}>{s}</li>)}</ul>
       </div>

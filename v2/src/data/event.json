@@ -1,0 +1,664 @@
+{
+ "name": "PGL Major Singapore 2026",
+ "teams": [
+  {
+   "id": 0,
+   "name": "MOUZ",
+   "rating": 1887.2,
+   "vrsRank": 1,
+   "vrsPoints": 1960.3,
+   "roster": [
+    "PR",
+    "Spinx",
+    "torzsi",
+    "xelex",
+    "xertioN"
+   ],
+   "playerElo": 1964.8,
+   "teamElo": 1809.6
+  },
+  {
+   "id": 1,
+   "name": "Vitality",
+   "rating": 1930.2,
+   "vrsRank": 2,
+   "vrsPoints": 1921.9,
+   "roster": [
+    "flameZ",
+    "apEX",
+    "mezii",
+    "ropz",
+    "ZywOo"
+   ],
+   "playerElo": 2036.3,
+   "teamElo": 1864.1,
+   "note": "Stand-in apEX for jL (rated 2009 vs 1891); -20 stand-in cohesion penalty"
+  },
+  {
+   "id": 2,
+   "name": "FURIA",
+   "rating": 1878.3,
+   "vrsRank": 3,
+   "vrsPoints": 1911.9,
+   "roster": [
+    "FalleN",
+    "KSCERATO",
+    "molodoy",
+    "YEKINDAR",
+    "yuurih"
+   ],
+   "playerElo": 1980.6,
+   "teamElo": 1776
+  },
+  {
+   "id": 3,
+   "name": "Aurora",
+   "rating": 1837.2,
+   "vrsRank": 4,
+   "vrsPoints": 1860.1,
+   "roster": [
+    "Jimpphat",
+    "kyxsan",
+    "Wicadia",
+    "woxic",
+    "XANTARES"
+   ],
+   "playerElo": 1945.9,
+   "teamElo": 1728.5
+  },
+  {
+   "id": 4,
+   "name": "Spirit",
+   "rating": 1926.8,
+   "vrsRank": 5,
+   "vrsPoints": 1842.5,
+   "roster": [
+    "donk",
+    "magixx",
+    "sh1ro",
+    "tN1R",
+    "zont1x"
+   ],
+   "playerElo": 2021.1,
+   "teamElo": 1832.4
+  },
+  {
+   "id": 5,
+   "name": "BB Team",
+   "rating": 1811.9,
+   "vrsRank": 6,
+   "vrsPoints": 1785.9,
+   "roster": [
+    "Boombl4",
+    "d1Ledez",
+    "Magnojez",
+    "S1ren",
+    "zorte"
+   ],
+   "playerElo": 1912.1,
+   "teamElo": 1711.7
+  },
+  {
+   "id": 6,
+   "name": "Falcons",
+   "rating": 1880.9,
+   "vrsRank": 7,
+   "vrsPoints": 1764.2,
+   "roster": [
+    "karrigan",
+    "kyousuke",
+    "m0NESY",
+    "NiKo",
+    "TeSeS"
+   ],
+   "playerElo": 1981.7,
+   "teamElo": 1780.1
+  },
+  {
+   "id": 7,
+   "name": "FUT",
+   "rating": 1748,
+   "vrsRank": 8,
+   "vrsPoints": 1721,
+   "roster": [
+    "SunPayus",
+    "dem0n",
+    "dziugss",
+    "Krabeni",
+    "xfl0ud"
+   ],
+   "playerElo": 1857.7,
+   "teamElo": 1678.4,
+   "note": "Stand-in SunPayus for cmtry (rated 1750 vs 1838); -20 stand-in cohesion penalty"
+  },
+  {
+   "id": 8,
+   "name": "Legacy",
+   "rating": 1721.3,
+   "vrsRank": 9,
+   "vrsPoints": 1661.5,
+   "roster": [
+    "arT",
+    "dumau",
+    "latto",
+    "ksloks",
+    "try"
+   ],
+   "playerElo": 1829.4,
+   "teamElo": 1653.1,
+   "note": "Stand-in ksloks for n1ssim (rated 1691 vs 1567); -20 stand-in cohesion penalty"
+  },
+  {
+   "id": 9,
+   "name": "Nemiga",
+   "rating": 1764.8,
+   "vrsRank": 10,
+   "vrsPoints": 1650.5,
+   "roster": [
+    "KaiR0N-",
+    "khaN",
+    "robo",
+    "syph0",
+    "Xant3r"
+   ],
+   "playerElo": 1879,
+   "teamElo": 1650.6
+  },
+  {
+   "id": 10,
+   "name": "G2",
+   "rating": 1754.1,
+   "vrsRank": 11,
+   "vrsPoints": 1615.5,
+   "roster": [
+    "HeavyGod",
+    "huNter-",
+    "MATYS",
+    "NertZ",
+    "r1nkle"
+   ],
+   "playerElo": 1843.2,
+   "teamElo": 1665
+  },
+  {
+   "id": 11,
+   "name": "THE ONE",
+   "rating": 1732,
+   "vrsRank": 12,
+   "vrsPoints": 1597.6,
+   "roster": [
+    "ArtFr0st",
+    "Ax1Le",
+    "BELCHONOKK",
+    "fame",
+    "nafany"
+   ],
+   "playerElo": 1842.4,
+   "teamElo": 1621.6
+  },
+  {
+   "id": 12,
+   "name": "NAVI",
+   "rating": 1797,
+   "vrsRank": 13,
+   "vrsPoints": 1588.8,
+   "roster": [
+    "Aleksib",
+    "b1t",
+    "iM",
+    "makazze",
+    "w0nderful"
+   ],
+   "playerElo": 1889.6,
+   "teamElo": 1704.3
+  },
+  {
+   "id": 13,
+   "name": "Astralis",
+   "rating": 1656.7,
+   "vrsRank": 14,
+   "vrsPoints": 1572.2,
+   "roster": [
+    "Anlelele",
+    "phzy",
+    "ryu",
+    "siuhy",
+    "Staehr"
+   ],
+   "playerElo": 1726,
+   "teamElo": 1627.4,
+   "note": "Stand-in Anlelele for jabbi (rated 1441 vs 1767); -20 stand-in cohesion penalty"
+  },
+  {
+   "id": 14,
+   "name": "Ninjas in Pyjamas",
+   "rating": 1707.9,
+   "vrsRank": 15,
+   "vrsPoints": 1564.3,
+   "roster": [
+    "adamb",
+    "Krimbo",
+    "sjuush",
+    "stavn",
+    "xKacpersky"
+   ],
+   "playerElo": 1813,
+   "teamElo": 1602.8
+  },
+  {
+   "id": 15,
+   "name": "PVISION",
+   "rating": 1698.1,
+   "vrsRank": 16,
+   "vrsPoints": 1559.8,
+   "roster": [
+    "FL1T",
+    "HObbit",
+    "Jame",
+    "xiELO",
+    "zweih"
+   ],
+   "playerElo": 1773.9,
+   "teamElo": 1622.4
+  },
+  {
+   "id": 16,
+   "name": "The MongolZ",
+   "rating": 1752,
+   "vrsRank": 17,
+   "vrsPoints": 1554.3,
+   "roster": [
+    "910",
+    "bLitz",
+    "cobrazera",
+    "nin9",
+    "Techno"
+   ],
+   "playerElo": 1836.7,
+   "teamElo": 1667.2
+  },
+  {
+   "id": 17,
+   "name": "HEROIC",
+   "rating": 1712.2,
+   "vrsRank": 18,
+   "vrsPoints": 1548.4,
+   "roster": [
+    "Brollan",
+    "Chr1zN",
+    "MartinezSa",
+    "nilo",
+    "susp"
+   ],
+   "playerElo": 1810.5,
+   "teamElo": 1613.8
+  },
+  {
+   "id": 18,
+   "name": "MIBR",
+   "rating": 1717.2,
+   "vrsRank": 19,
+   "vrsPoints": 1546.5,
+   "roster": [
+    "insani",
+    "LNZ",
+    "nqz",
+    "tomaszin",
+    "venomzera"
+   ],
+   "playerElo": 1821.7,
+   "teamElo": 1612.6
+  },
+  {
+   "id": 19,
+   "name": "FaZe",
+   "rating": 1694.5,
+   "vrsRank": 20,
+   "vrsPoints": 1539.4,
+   "roster": [
+    "frozen",
+    "JBOEN",
+    "jcobbb",
+    "Neityu",
+    "Twistzz"
+   ],
+   "playerElo": 1775.9,
+   "teamElo": 1613.1
+  },
+  {
+   "id": 20,
+   "name": "Liquid",
+   "rating": 1677.3,
+   "vrsRank": 21,
+   "vrsPoints": 1528.2,
+   "roster": [
+    "EliGE",
+    "Jorko",
+    "JT",
+    "malbsMd",
+    "NAF"
+   ],
+   "playerElo": 1793.4,
+   "teamElo": 1561.1
+  },
+  {
+   "id": 21,
+   "name": "Eternal Fire",
+   "rating": 1670.8,
+   "vrsRank": 22,
+   "vrsPoints": 1513.5,
+   "roster": [
+    "jottAAA",
+    "Kvem",
+    "MisteM",
+    "regali",
+    "soulfly"
+   ],
+   "playerElo": 1783.2,
+   "teamElo": 1558.4
+  },
+  {
+   "id": 22,
+   "name": "100 Thieves",
+   "rating": 1697.3,
+   "vrsRank": 23,
+   "vrsPoints": 1510.7,
+   "roster": [
+    "device",
+    "Gizmy",
+    "poiii",
+    "rain",
+    "sirah"
+   ],
+   "playerElo": 1791.6,
+   "teamElo": 1603
+  },
+  {
+   "id": 23,
+   "name": "9z",
+   "rating": 1654.7,
+   "vrsRank": 24,
+   "vrsPoints": 1490.2,
+   "roster": [
+    "dgt",
+    "HUASOPEEK",
+    "luchov",
+    "max",
+    "history"
+   ],
+   "playerElo": 1731.2,
+   "teamElo": 1618.2,
+   "note": "Stand-in history for meyern (rated 1358 vs 1734); -20 stand-in cohesion penalty"
+  },
+  {
+   "id": 24,
+   "name": "M80",
+   "rating": 1671.2,
+   "vrsRank": 25,
+   "vrsPoints": 1488.7,
+   "roster": [
+    "JBa",
+    "Lake",
+    "s1n",
+    "slaxz-",
+    "Swisher"
+   ],
+   "playerElo": 1754.1,
+   "teamElo": 1588.3
+  },
+  {
+   "id": 25,
+   "name": "DENDELE",
+   "rating": 1660.8,
+   "vrsRank": 29,
+   "vrsPoints": 1466,
+   "roster": [
+    "doc",
+    "gafolo",
+    "koala",
+    "maxxkor",
+    "rdnzao"
+   ],
+   "playerElo": 1750.8,
+   "teamElo": 1570.8
+  },
+  {
+   "id": 26,
+   "name": "Imperial",
+   "rating": 1686.7,
+   "vrsRank": 35,
+   "vrsPoints": 1405.9,
+   "roster": [
+    "chelo",
+    "decenty",
+    "noway",
+    "saadzin",
+    "VINI"
+   ],
+   "playerElo": 1775.5,
+   "teamElo": 1598
+  },
+  {
+   "id": 27,
+   "name": "Wildcard",
+   "rating": 1660.5,
+   "vrsRank": 38,
+   "vrsPoints": 1390.9,
+   "roster": [
+    "Cxzi",
+    "fr3nd",
+    "HexT",
+    "nEMANHA",
+    "reck"
+   ],
+   "playerElo": 1781,
+   "teamElo": 1540.1
+  },
+  {
+   "id": 28,
+   "name": "GOSH",
+   "rating": 1535.8,
+   "vrsRank": 45,
+   "vrsPoints": 1336.9,
+   "roster": [
+    "asap",
+    "Magisk",
+    "mzinho",
+    "s1mple",
+    "Senzu"
+   ],
+   "playerElo": 1678.1,
+   "teamElo": 1393.5
+  },
+  {
+   "id": 29,
+   "name": "FlyQuest",
+   "rating": 1695.6,
+   "vrsRank": 48,
+   "vrsPoints": 1317.9,
+   "roster": [
+    "aliStair",
+    "INS",
+    "jks",
+    "nettik",
+    "Vexite"
+   ],
+   "playerElo": 1785.6,
+   "teamElo": 1605.6
+  },
+  {
+   "id": 30,
+   "name": "Chinggis Warriors",
+   "rating": 1542.9,
+   "vrsRank": 55,
+   "vrsPoints": 1272.3,
+   "roster": [
+    "cool4st",
+    "fury5k",
+    "ROUX",
+    "sk0R",
+    "tikuak"
+   ],
+   "playerElo": 1668.4,
+   "teamElo": 1417.4
+  },
+  {
+   "id": 31,
+   "name": "Lynn Vision",
+   "rating": 1686.7,
+   "vrsRank": 56,
+   "vrsPoints": 1266.7,
+   "roster": [
+    "C4LLM3SU3",
+    "EmiliaQAQ",
+    "Starry",
+    "Westmelon",
+    "z4KR"
+   ],
+   "playerElo": 1792,
+   "teamElo": 1581.4
+  }
+ ],
+ "stage1": [
+  14,
+  15,
+  17,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31
+ ],
+ "stage2Invites": [
+  7,
+  9,
+  10,
+  11,
+  12,
+  13,
+  16,
+  18
+ ],
+ "stage3Invites": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  8
+ ],
+ "playoffs": {
+  "qf": 3,
+  "sf": 3,
+  "final": 5
+ },
+ "calibration": 1.18,
+ "meta": {
+  "vrsSnapshot": "2026-11-02",
+  "trainedThrough": "2026-11-01",
+  "model": "0.5 * player Elo + 0.5 * team Elo",
+  "backtest": {
+   "vrs-points": {
+    "c": 0.42,
+    "tuneTop": {
+     "ll": 0.6413859998728237,
+     "brier": 0.22610604582191712,
+     "acc": 0.6154684095860566,
+     "n": 918
+    },
+    "testTop": {
+     "ll": 0.6590954696265711,
+     "brier": 0.23335817309518375,
+     "acc": 0.6039325842696629,
+     "n": 890
+    },
+    "testAll": {
+     "ll": 0.6789481651742723,
+     "brier": 0.24264142004668066,
+     "acc": 0.5571960908387823,
+     "n": 14223
+    }
+   },
+   "team-elo": {
+    "c": 1.09,
+    "tuneTop": {
+     "ll": 0.6378354371906265,
+     "brier": 0.22457283938120653,
+     "acc": 0.6132897603485838,
+     "n": 918
+    },
+    "testTop": {
+     "ll": 0.6399457560680518,
+     "brier": 0.2245552402955744,
+     "acc": 0.6247191011235955,
+     "n": 890
+    },
+    "testAll": {
+     "ll": 0.6410714008139622,
+     "brier": 0.22428388168921698,
+     "acc": 0.635660549813682,
+     "n": 14223
+    }
+   },
+   "player-elo": {
+    "c": 0.99,
+    "tuneTop": {
+     "ll": 0.6330552083468572,
+     "brier": 0.22175182873606358,
+     "acc": 0.6427015250544662,
+     "n": 918
+    },
+    "testTop": {
+     "ll": 0.6454462306355316,
+     "brier": 0.22732727596783434,
+     "acc": 0.6258426966292134,
+     "n": 890
+    },
+    "testAll": {
+     "ll": 0.6137471999623172,
+     "brier": 0.212551156835309,
+     "acc": 0.6622372214019546,
+     "n": 14223
+    }
+   },
+   "ensemble": {
+    "c": 1.18,
+    "tuneTop": {
+     "ll": 0.6284820476760303,
+     "brier": 0.22014565601753772,
+     "acc": 0.630718954248366,
+     "n": 918
+    },
+    "testTop": {
+     "ll": 0.6406778084236874,
+     "brier": 0.22497877180118758,
+     "acc": 0.6337078651685393,
+     "n": 890
+    },
+    "testAll": {
+     "ll": 0.6186507271188724,
+     "brier": 0.21464873048550695,
+     "acc": 0.6558742881248681,
+     "n": 14223
+    }
+   }
+  },
+  "sources": [
+   "Valve Major Supplemental Rulebook (github.com/ValveSoftware/counter-strike_rules_and_regs)",
+   "Valve Regional Standings 2026-11-02 (github.com/ValveSoftware/counter-strike_regional_standings)",
+   "HLTV: PGL reveals Singapore Major rosters (stand-ins), PGL Major Singapore invites set",
+   "TalkEsport: PGL confirms new names for four teams"
+  ],
+  "standInPenalty": 20
+ }
+}

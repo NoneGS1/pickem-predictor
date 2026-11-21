@@ -9,7 +9,8 @@
     "model:fit": "tsx scripts/fit-model.ts",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "event:build": "tsx scripts/build-event.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.1",

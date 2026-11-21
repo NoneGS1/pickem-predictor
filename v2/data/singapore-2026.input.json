@@ -1,0 +1,48 @@
+{
+  "name": "PGL Major Singapore 2026",
+  "standInPenalty": 20,
+  "playoffs": { "qf": 3, "sf": 3, "final": 5 },
+  "sources": [
+    "Valve Major Supplemental Rulebook (github.com/ValveSoftware/counter-strike_rules_and_regs)",
+    "Valve Regional Standings 2026-11-02 (github.com/ValveSoftware/counter-strike_regional_standings)",
+    "HLTV: PGL reveals Singapore Major rosters (stand-ins), PGL Major Singapore invites set",
+    "TalkEsport: PGL confirms new names for four teams"
+  ],
+  "teams": [
+    { "vrs": "Ninjas in Pyjamas", "stage": 1 },
+    { "vrs": "PARIVISION", "name": "PVISION", "stage": 1 },
+    { "vrs": "HEROIC", "stage": 1 },
+    { "vrs": "FaZe", "stage": 1 },
+    { "vrs": "Liquid", "stage": 1 },
+    { "vrs": "Eternal Fire", "stage": 1 },
+    { "vrs": "100 Thieves", "stage": 1 },
+    { "vrs": "9z", "stage": 1, "out": "meyern", "in": "history" },
+    { "vrs": "M80", "stage": 1 },
+    { "vrs": "DENDELE", "stage": 1 },
+    { "vrs": "Imperial", "stage": 1 },
+    { "vrs": "Wildcard", "stage": 1 },
+    { "vrs": "BC.Game", "name": "GOSH", "stage": 1 },
+    { "vrs": "FlyQuest", "stage": 1 },
+    { "vrs": "Chinggis Warriors", "vrsRank": 55, "stage": 1 },
+    { "vrs": "Lynn Vision", "stage": 1 },
+
+    { "vrs": "FUT", "stage": 2, "out": "cmtry", "in": "SunPayus" },
+    { "vrs": "Nemiga", "stage": 2 },
+    { "vrs": "G2", "stage": 2 },
+    { "vrs": "1win", "name": "THE ONE", "stage": 2 },
+    { "vrs": "Natus Vincere", "name": "NAVI", "stage": 2 },
+    { "vrs": "Astralis", "stage": 2, "out": "jabbi", "in": "Anlelele" },
+    { "vrs": "The MongolZ", "stage": 2 },
+    { "vrs": "MIBR", "stage": 2 },
+
+    { "vrs": "MOUZ", "stage": 3 },
+    { "vrs": "Vitality", "stage": 3, "out": "jL", "in": "apEX" },
+    { "vrs": "FURIA", "stage": 3 },
+    { "vrs": "Aurora", "stage": 3 },
+    { "vrs": "Spirit", "stage": 3 },
+    { "vrs": "BETBOOM", "name": "BB Team", "stage": 3 },
+    { "vrs": "Falcons", "stage": 3 },
+    { "vrs": "Legacy", "stage": 3, "out": "n1ssim", "in": "ksloks" }
+  ],
+  "adjustments": []
+}

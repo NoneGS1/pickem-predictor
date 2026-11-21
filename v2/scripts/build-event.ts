@@ -42,8 +42,9 @@ const rows = (input.teams as In[]).map(t => {
     roster = roster.map(p => (p === t.out ? t.in! : p));
     standIns++;
     const known = fp.ents.has("p:" + t.in.toLowerCase());
-    notes.push(`Stand-in ${t.in} for ${t.out}` +
-      (known ? ` (rated ${playerRating(t.in).toFixed(0)} vs ${playerRating(t.out).toFixed(0)})` : " (no match history: starts at default rating)"));
+    const eff = known ? Math.min(playerRating(t.in), playerRating(t.out)) : playerRating(t.out) - 100;
+    notes.push(`Stand-in ${t.in} for ${t.out}: counted at ${eff.toFixed(0)}` +
+      (known ? ` (own ${playerRating(t.in).toFixed(0)}, ${t.out} ${playerRating(t.out).toFixed(0)})` : " (no match history)"));
   }
   const side = { team: v.team, roster };
   let player = fp.rating(side, day);

@@ -32,7 +32,7 @@
    ],
    "playerElo": 2036.3,
    "teamElo": 1864.1,
-   "note": "Stand-in apEX for jL (rated 2009 vs 1891); -20 stand-in cohesion penalty"
+   "note": "Stand-in apEX for jL: counted at 1891 (own 2009, jL 1891); -20 stand-in cohesion penalty"
   },
   {
    "id": 2,
@@ -129,7 +129,7 @@
    ],
    "playerElo": 1857.7,
    "teamElo": 1678.4,
-   "note": "Stand-in SunPayus for cmtry (rated 1750 vs 1838); -20 stand-in cohesion penalty"
+   "note": "Stand-in SunPayus for cmtry: counted at 1750 (own 1750, cmtry 1838); -20 stand-in cohesion penalty"
   },
   {
    "id": 8,
@@ -146,7 +146,7 @@
    ],
    "playerElo": 1829.4,
    "teamElo": 1653.1,
-   "note": "Stand-in ksloks for n1ssim (rated 1691 vs 1567); -20 stand-in cohesion penalty"
+   "note": "Stand-in ksloks for n1ssim: counted at 1567 (own 1691, n1ssim 1567); -20 stand-in cohesion penalty"
   },
   {
    "id": 9,
@@ -227,7 +227,7 @@
    ],
    "playerElo": 1726,
    "teamElo": 1627.4,
-   "note": "Stand-in Anlelele for jabbi (rated 1441 vs 1767); -20 stand-in cohesion penalty"
+   "note": "Stand-in Anlelele for jabbi: counted at 1441 (own 1441, jabbi 1767); -20 stand-in cohesion penalty"
   },
   {
    "id": 14,
@@ -388,7 +388,7 @@
    ],
    "playerElo": 1731.2,
    "teamElo": 1618.2,
-   "note": "Stand-in history for meyern (rated 1358 vs 1734); -20 stand-in cohesion penalty"
+   "note": "Stand-in history for meyern: counted at 1358 (own 1358, meyern 1734); -20 stand-in cohesion penalty"
   },
   {
    "id": 24,

@@ -1,3 +1,5 @@
+> **v2 for PGL Major Singapore 2026 lives in [`v2/`](v2/README.md)**: full-Major simulation, a backtested Elo model and a Pick'em optimizer. The code below is the original v1.
+
 # CS2 Major Pick'em — Swiss Predictor (Backend + Frontend)
 
 ## Structure

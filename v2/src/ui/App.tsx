@@ -7,6 +7,7 @@ import {
 import { pairKey, type Result, type StageMatch, type TeamId } from "../engine/swiss";
 import type { Category, SwissPicks } from "../engine/pickem";
 import { compute, type SimRequest, type SimResponse } from "./worker-api";
+import SimWorker from "./sim.worker.ts?worker&inline";
 
 type EventFile = EventConfig & {
   teams: (EventConfig["teams"][0] & { vrsPoints: number; roster: string[]; playerElo: number; teamElo: number; note?: string })[];
@@ -22,10 +23,21 @@ type Saved = {
   real: Results; whatIf: Results; adj: Record<number, number>;
   locked: Partial<SwissPicks>[]; runs: number; sigma: number;
 };
-const STORE = "pickem-v2:singapore-2026";
+export const STORE = "pickem-v2:singapore-2026";
 const fresh = (): Saved => ({ real: emptyResults(), whatIf: emptyResults(), adj: {}, locked: [{}, {}, {}], runs: 20000, sigma: 30 });
 function load(): Saved {
-  try { const s = JSON.parse(localStorage.getItem(STORE) ?? ""); return { ...fresh(), ...s }; } catch { return fresh(); }
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE) ?? "");
+    const f = fresh();
+    const okRes = (r: unknown): r is Results => !!r && STAGE_KEYS.every(k => Array.isArray((r as Results)[k]));
+    return {
+      real: okRes(s.real) ? s.real : f.real, whatIf: okRes(s.whatIf) ? s.whatIf : f.whatIf,
+      adj: s.adj && typeof s.adj === "object" ? s.adj : f.adj,
+      locked: Array.isArray(s.locked) && s.locked.length === 3 ? s.locked : f.locked,
+      runs: [5000, 20000, 50000].includes(s.runs) ? s.runs : f.runs,
+      sigma: typeof s.sigma === "number" ? s.sigma : f.sigma,
+    };
+  } catch { return fresh(); }
 }
 
 /* ---------------- helpers ---------------- */
@@ -51,30 +63,43 @@ function useSim(req: Omit<SimRequest, "id">) {
   const [busy, setBusy] = useState(false);
   const worker = useRef<Worker | null>(null);
   const seq = useRef(0);
-  const lastReq = useRef(req);
-  lastReq.current = req;
+  const watchdog = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  // Main-thread fallback: capped run count so the page stays usable.
+  const runLocal = (r: Omit<SimRequest, "id">, id: number) => setTimeout(() => {
+    if (id !== seq.current) return;
+    const out = compute({ ...r, runs: Math.min(r.runs, 10000), id });
+    if (id === seq.current) { setResp(out); setBusy(false); }
+  }, 0);
+  const killWorker = () => { try { worker.current?.terminate(); } catch { /* ignore */ } worker.current = null; };
+
   useEffect(() => {
     try {
-      worker.current = new Worker(new URL("./sim.worker.ts", import.meta.url), { type: "module" });
+      // Inlined worker (blob: URL), so the page needs no separate worker file.
+      worker.current = new SimWorker();
       worker.current.onmessage = (e: MessageEvent<SimResponse>) => {
-        if (e.data.id === seq.current) { setResp(e.data); setBusy(false); }
+        if (e.data.id !== seq.current) return;
+        clearTimeout(watchdog.current);
+        if (e.data.error) { killWorker(); runLocal(lastReq.current, e.data.id); return; }
+        setResp(e.data); setBusy(false);
       };
-      worker.current.onerror = () => {
-        // Worker blocked or failed to load: compute on the main thread instead.
-        worker.current?.terminate(); worker.current = null;
-        const id = seq.current; const r = compute({ ...lastReq.current, id });
-        if (id === seq.current) { setResp(r); setBusy(false); }
-      };
+      worker.current.onerror = () => { clearTimeout(watchdog.current); killWorker(); runLocal(lastReq.current, seq.current); };
     } catch { worker.current = null; }
-    return () => worker.current?.terminate();
-  }, []);
+    return () => { clearTimeout(watchdog.current); killWorker(); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const lastReq = useRef(req);
+  lastReq.current = req;
   const key = JSON.stringify(req);
   useEffect(() => {
     const id = ++seq.current;
     setBusy(true);
     const t = setTimeout(() => {
-      if (worker.current) worker.current.postMessage({ ...req, id });
-      else { const r = compute({ ...req, id }); if (id === seq.current) { setResp(r); setBusy(false); } }
+      if (!worker.current) { runLocal(req, id); return; }
+      worker.current.postMessage({ ...req, id });
+      // If the worker never answers (blocked silently), fall back after 12s.
+      clearTimeout(watchdog.current);
+      watchdog.current = setTimeout(() => { if (id === seq.current) { killWorker(); runLocal(lastReq.current, id); } }, 12000);
     }, 150);
     return () => clearTimeout(t);
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps

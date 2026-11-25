@@ -1,9 +1,10 @@
 // Builds dist-artifact/ and writes artifact.html: a page fragment (no doctype/head/body)
-// with the CSS inlined and app.js + sim-worker.js loaded as sibling files.
+// with the CSS and the whole app (worker included) inlined: no sibling files.
 import { execSync } from "node:child_process";
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 execSync("npx vite build --config vite.artifact.config.ts", { stdio: "inherit" });
 const css = readdirSync("dist-artifact").filter(f => f.endsWith(".css")).map(f => readFileSync(`dist-artifact/${f}`, "utf8")).join("\n");
+const js = readFileSync("dist-artifact/app.js", "utf8").replace(/<\/script/gi, "<\\/script");
 const html = `<title>Singapore Major Pick'em</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +13,9 @@ const html = `<title>Singapore Major Pick'em</title>
 ${css}
 </style>
 <div id="root"></div>
-<script type="module" src="app.js"></script>
+<script>
+${js}
+</script>
 `;
 writeFileSync("dist-artifact/artifact.html", html);
 console.log("wrote dist-artifact/artifact.html", readdirSync("dist-artifact"));

@@ -93,3 +93,4 @@ textarea { width: 100%; background: var(--card2); color: var(--text); border: 1p
 button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .grow, .picks, .round { min-width: 0; }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+.zones-note { margin: 10px 0 0; }

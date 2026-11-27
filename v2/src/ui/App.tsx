@@ -307,6 +307,8 @@ function StageView({ s, ev, proj, resp, st, setSt, isReal, determined, onPick }:
           </div>
         ))}
       </div>
+      <p className="muted small zones-note">Final records if every remaining match goes to the favourite. This is one
+        scenario, not the pick advice: the Best Pick'em panel uses all simulations.</p>
       <div className="zones">
         {(["3-0", "3-1", "3-2", "2-3", "1-3", "0-3"]).map(rec => (
           <div key={rec} className={"zone " + (rec[0] === "3" ? "adv" : "elim")}>

@@ -6,7 +6,8 @@ import {
 } from "../engine/tournament";
 import { pairKey, type Result, type StageMatch, type TeamId } from "../engine/swiss";
 import type { Category, SwissPicks } from "../engine/pickem";
-import { compute, type SimRequest, type SimResponse } from "./worker-api";
+import { computeBatched, type SimMessage, type SimRequest, type SimResponse } from "./worker-api";
+import shippedResults from "../data/results.json";
 import SimWorker from "./sim.worker.ts?worker&inline";
 
 type EventFile = EventConfig & {
@@ -24,14 +25,24 @@ type Saved = {
   locked: Partial<SwissPicks>[]; runs: number; sigma: number;
 };
 export const STORE = "pickem-v2:singapore-2026";
-const fresh = (): Saved => ({ real: emptyResults(), whatIf: emptyResults(), adj: {}, locked: [{}, {}, {}], runs: 20000, sigma: 30 });
+/** Real results bundled with the app (e.g. finished stages); merged under anything the viewer entered. */
+const SHIPPED = shippedResults as Results;
+const withShipped = (real: Results): Results => {
+  const out = emptyResults();
+  for (const k of STAGE_KEYS) {
+    const keys = new Set(SHIPPED[k].map(r => pairKey(r.a, r.b)));
+    out[k] = [...SHIPPED[k], ...real[k].filter(r => !keys.has(pairKey(r.a, r.b)))];
+  }
+  return out;
+};
+const fresh = (): Saved => ({ real: withShipped(emptyResults()), whatIf: emptyResults(), adj: {}, locked: [{}, {}, {}], runs: 20000, sigma: 30 });
 function load(): Saved {
   try {
     const s = JSON.parse(localStorage.getItem(STORE) ?? "");
     const f = fresh();
     const okRes = (r: unknown): r is Results => !!r && STAGE_KEYS.every(k => Array.isArray((r as Results)[k]));
     return {
-      real: okRes(s.real) ? s.real : f.real, whatIf: okRes(s.whatIf) ? s.whatIf : f.whatIf,
+      real: okRes(s.real) ? withShipped(s.real) : f.real, whatIf: okRes(s.whatIf) ? s.whatIf : f.whatIf,
       adj: s.adj && typeof s.adj === "object" ? s.adj : f.adj,
       locked: Array.isArray(s.locked) && s.locked.length === 3 ? s.locked : f.locked,
       runs: [5000, 20000, 50000].includes(s.runs) ? s.runs : f.runs,
@@ -57,59 +68,79 @@ const setResult = (res: Results, k: StageKey, a: TeamId, b: TeamId, winner: Team
 };
 const findResult = (res: Results, k: StageKey, a: TeamId, b: TeamId) => res[k].find(r => pairKey(r.a, r.b) === pairKey(a, b));
 
-/* ---------------- worker ---------------- */
+/* ---------------- simulation runner ----------------
+ * Prefers the background worker. The worker says "ready" as soon as it starts
+ * and reports progress while it runs, so we only give up on it if it never
+ * starts (blocked) or goes silent - not because a big run is slow on a phone.
+ * Fallback runs the same batched code on the page, yielding between batches.
+ */
 function useSim(req: Omit<SimRequest, "id">) {
   const [resp, setResp] = useState<SimResponse | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<number | null>(0);
   const worker = useRef<Worker | null>(null);
+  const ready = useRef(false);
   const seq = useRef(0);
   const watchdog = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const lastReq = useRef(req);
+  lastReq.current = req;
 
-  // Main-thread fallback: capped run count so the page stays usable.
-  const runLocal = (r: Omit<SimRequest, "id">, id: number) => setTimeout(() => {
-    if (id !== seq.current) return;
-    const out = compute({ ...r, runs: Math.min(r.runs, 10000), id });
-    if (id === seq.current) { setResp(out); setBusy(false); }
-  }, 0);
-  const killWorker = () => { try { worker.current?.terminate(); } catch { /* ignore */ } worker.current = null; };
+  const finish = (r: SimResponse | null) => { if (r && r.id === seq.current) { setResp(r); setProgress(null); } };
+  const runOnPage = (id: number) => {
+    computeBatched({ ...lastReq.current, id }, "page",
+      p => { if (id === seq.current) setProgress(p); },
+      () => new Promise(res => setTimeout(res, 0)),
+      () => id !== seq.current).then(finish);
+  };
+  const killWorker = () => {
+    clearTimeout(watchdog.current);
+    try { worker.current?.terminate(); } catch { /* ignore */ }
+    worker.current = null;
+  };
+  const giveUpOnWorker = () => { if (!worker.current) return; killWorker(); runOnPage(seq.current); };
+  const arm = (ms: number) => { clearTimeout(watchdog.current); watchdog.current = setTimeout(giveUpOnWorker, ms); };
 
   useEffect(() => {
     try {
       // Inlined worker (blob: URL), so the page needs no separate worker file.
       worker.current = new SimWorker();
-      worker.current.onmessage = (e: MessageEvent<SimResponse>) => {
-        if (e.data.id !== seq.current) return;
+      worker.current.onmessage = (e: MessageEvent<SimMessage>) => {
+        const m = e.data;
+        if (m.kind === "ready") { ready.current = true; arm(20000); return; }
+        if (m.id !== seq.current) return;
+        arm(20000); // still alive
+        if (m.kind === "progress") { setProgress(m.progress); return; }
         clearTimeout(watchdog.current);
-        if (e.data.error) { killWorker(); runLocal(lastReq.current, e.data.id); return; }
-        setResp(e.data); setBusy(false);
+        if (m.error) { killWorker(); runOnPage(m.id); return; }
+        finish(m);
       };
-      worker.current.onerror = () => { clearTimeout(watchdog.current); killWorker(); runLocal(lastReq.current, seq.current); };
+      worker.current.onerror = () => giveUpOnWorker();
+      arm(4000); // must at least say "ready" within 4s
     } catch { worker.current = null; }
-    return () => { clearTimeout(watchdog.current); killWorker(); };
+    return () => killWorker();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const lastReq = useRef(req);
-  lastReq.current = req;
   const key = JSON.stringify(req);
   useEffect(() => {
     const id = ++seq.current;
-    setBusy(true);
+    setProgress(0);
     const t = setTimeout(() => {
-      if (!worker.current) { runLocal(req, id); return; }
-      worker.current.postMessage({ ...req, id });
-      // If the worker never answers (blocked silently), fall back after 12s.
-      clearTimeout(watchdog.current);
-      watchdog.current = setTimeout(() => { if (id === seq.current) { killWorker(); runLocal(lastReq.current, id); } }, 12000);
+      if (worker.current) { worker.current.postMessage({ ...lastReq.current, id }); if (ready.current) arm(20000); }
+      else runOnPage(id);
     }, 150);
     return () => clearTimeout(t);
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
-  return { resp, busy };
+  return { resp, busy: progress !== null, progress: progress ?? 1 };
 }
 
 /* ================================================================ */
 export function App() {
   const [st, setSt] = useState<Saved>(load);
-  const [tab, setTab] = useState<number>(0); // 0..2 swiss stages, 3 playoffs, 4 overview, 5 model
+  // Open on the first stage that isn't finished in real life. 0..2 Swiss stages, 3 playoffs, 4 overview, 5 model
+  const [tab, setTab] = useState<number>(() => {
+    const t = runTournament(EV, st.real, favouriteDecider(EV));
+    const open = t.stages.findIndex((o, i) => !o.matches.every(m => findResult(st.real, STAGE_KEYS[i], m.a, m.b)));
+    return open === -1 ? 3 : open;
+  });
   useEffect(() => { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch { /* ignore */ } }, [st]);
 
   const ev: EventConfig = useMemo(() => ({
@@ -117,7 +148,7 @@ export function App() {
   }), [st.adj]);
   const merged = useMemo(() => merge(st.real, st.whatIf), [st.real, st.whatIf]);
   const proj: TournamentOutcome = useMemo(() => runTournament(ev, merged, favouriteDecider(ev)), [ev, merged]);
-  const { resp, busy } = useSim({ ev, results: merged, runs: st.runs, sigma: st.sigma, locked: st.locked });
+  const { resp, busy, progress } = useSim({ ev, results: merged, runs: st.runs, sigma: st.sigma, locked: st.locked });
 
   const name = (id: TeamId) => EV.teams[id].name;
   const isReal = (k: StageKey, a: TeamId, b: TeamId) => !!findResult(st.real, k, a, b);
@@ -167,7 +198,10 @@ export function App() {
           </p>
         </div>
         <div className="status">
-          {busy ? <span className="spinner" aria-label="simulating" /> : resp && <span className="muted small">{resp.runs.toLocaleString()} sims · {(resp.ms / 1000).toFixed(1)}s</span>}
+          {busy
+            ? <span className="muted small"><span className="spinner" aria-hidden="true" /> Simulating {Math.round(progress * 100)}%</span>
+            : resp && <span className="muted small" title={resp.where === "page" ? "Your browser blocked the background worker, so the simulation runs on the page itself." : undefined}>
+                {resp.runs.toLocaleString()} sims · {(resp.ms / 1000).toFixed(1)}s{resp.where === "page" ? " · on page" : ""}</span>}
         </div>
       </header>
 

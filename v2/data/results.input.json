@@ -1,0 +1,15 @@
+{
+  "stage1": [
+    ["Ninjas in Pyjamas", "M80"], ["PVISION", "DENDELE"], ["Imperial", "HEROIC"], ["Wildcard", "FaZe"],
+    ["Liquid", "GOSH"], ["FlyQuest", "Eternal Fire"], ["100 Thieves", "Chinggis Warriors"], ["Lynn Vision", "9z"],
+    ["Ninjas in Pyjamas", "Lynn Vision"], ["Imperial", "100 Thieves"], ["FlyQuest", "PVISION"], ["Liquid", "Wildcard"],
+    ["HEROIC", "Chinggis Warriors"], ["M80", "9z"], ["Eternal Fire", "DENDELE"], ["FaZe", "GOSH"],
+    ["FlyQuest", "Imperial"], ["Ninjas in Pyjamas", "Liquid"],
+    ["M80", "HEROIC"], ["Eternal Fire", "100 Thieves"], ["Lynn Vision", "Wildcard"], ["PVISION", "FaZe"],
+    ["Chinggis Warriors", "GOSH"], ["9z", "DENDELE"],
+    ["Eternal Fire", "M80"], ["PVISION", "Lynn Vision"], ["Liquid", "Imperial"],
+    ["HEROIC", "FaZe"], ["100 Thieves", "9z"], ["Wildcard", "Chinggis Warriors"],
+    ["100 Thieves", "M80"], ["Imperial", "Wildcard"], ["Lynn Vision", "HEROIC"]
+  ],
+  "stage2": [], "stage3": [], "playoffs": []
+}

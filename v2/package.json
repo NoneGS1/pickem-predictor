@@ -11,7 +11,8 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "event:build": "tsx scripts/build-event.ts",
-    "build:artifact": "node scripts/build-artifact.mjs"
+    "build:artifact": "node scripts/build-artifact.mjs",
+    "results:build": "tsx scripts/build-results.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.1",

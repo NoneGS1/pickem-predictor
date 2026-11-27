@@ -102,6 +102,16 @@ export type SimOptions = { runs: number; sigma: number; seed?: number; overrides
  * uncertainty, not independent coin flips).
  */
 export function simulate(ev: EventConfig, res: Results, opt: SimOptions): SimSamples {
+  const sim = createSimulation(ev, res, opt);
+  sim.step(opt.runs);
+  return sim.samples;
+}
+
+/**
+ * Incremental version of `simulate`: call `step(n)` repeatedly (e.g. between
+ * animation frames) to play n more runs. Same results as `simulate` for the same seed.
+ */
+export function createSimulation(ev: EventConfig, res: Results, opt: SimOptions) {
   const n = ev.teams.length, rng = mulberry32(opt.seed ?? 12345);
   const out: SimSamples = {
     runs: opt.runs, nTeams: n,
@@ -118,23 +128,28 @@ export function simulate(ev: EventConfig, res: Results, opt: SimOptions): SimSam
     if (o !== undefined) return o;
     return rng() < seriesProb(r[a] - r[b], ev.calibration, bestOf) ? a : b;
   };
-  for (let run = 0; run < opt.runs; run++) {
-    for (let i = 0; i < n; i++) r[i] = base[i] + (opt.sigma ? opt.sigma * gaussian(rng) : 0);
-    const t = runTournament(ev, res, decide);
-    t.stages.forEach((st, s) => {
-      for (const [id, rec] of st.record) out.stage[s][run * n + id] = recordCode(rec.w, rec.l);
-    });
-    const po = t.playoffs;
-    po.seeds.forEach((id, i) => { out.playoffSeeds[run * 8 + i] = id; out.playoff[run * n + id] = 1; });
-    po.matches.forEach((m, i) => {
-      out.bracket[run * 7 + i] = m.winner;
-      if (m.slot.startsWith("QF")) out.playoff[run * n + m.winner] = 2; // reached semis
-    });
-    const fin = po.matches[6];
-    out.playoff[run * n + fin.a] = 3; out.playoff[run * n + fin.b] = 3;
-    out.playoff[run * n + fin.winner] = 4;
-  }
-  return out;
+  let run = 0;
+  const step = (count: number) => {
+    const stop = Math.min(opt.runs, run + count);
+    for (; run < stop; run++) {
+      for (let i = 0; i < n; i++) r[i] = base[i] + (opt.sigma ? opt.sigma * gaussian(rng) : 0);
+      const t = runTournament(ev, res, decide);
+      t.stages.forEach((st, s) => {
+        for (const [id, rec] of st.record) out.stage[s][run * n + id] = recordCode(rec.w, rec.l);
+      });
+      const po = t.playoffs;
+      po.seeds.forEach((id, i) => { out.playoffSeeds[run * 8 + i] = id; out.playoff[run * n + id] = 1; });
+      po.matches.forEach((m, i) => {
+        out.bracket[run * 7 + i] = m.winner;
+        if (m.slot.startsWith("QF")) out.playoff[run * n + m.winner] = 2; // reached semis
+      });
+      const fin = po.matches[6];
+      out.playoff[run * n + fin.a] = 3; out.playoff[run * n + fin.b] = 3;
+      out.playoff[run * n + fin.winner] = 4;
+    }
+    return run >= opt.runs;
+  };
+  return { samples: out, step, done: () => run >= opt.runs, progress: () => run / opt.runs };
 }
 
 export type TeamSummary = {

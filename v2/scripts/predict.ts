@@ -8,7 +8,7 @@ import { emptyResults, simulate, summarize, RECORDS, type EventConfig, type Resu
 import { optimizeSwiss, optimizeBracket } from "../src/engine/pickem";
 
 const ev: EventConfig = JSON.parse(readFileSync("src/data/event.json", "utf8"));
-const results: Results = existsSync("data/results.json") ? JSON.parse(readFileSync("data/results.json", "utf8")) : emptyResults();
+const results: Results = existsSync("src/data/results.json") ? JSON.parse(readFileSync("src/data/results.json", "utf8")) : emptyResults();
 const stage = Number(process.argv[2] ?? 1) - 1;
 const runs = Number(process.argv[3] ?? 20000);
 
